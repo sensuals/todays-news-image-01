@@ -54,9 +54,9 @@
    "source": "Bureau of Meteorology"
   },
   {
-   "value": "32",
-   "label": "OneWeb satellites on Sunday's Falcon 9 renewal launch",
-   "source": "Eutelsat"
+   "value": "456–456",
+   "label": "Red Bull and McLaren tied for third in F1 constructors before Sunday finale",
+   "source": "Formula 1"
   },
   {
    "value": "5.5–3.5",
@@ -64,24 +64,24 @@
    "source": "FIDE / Chess.com"
   },
   {
-   "value": "6,000+",
-   "label": "Handmade clay bowls glowing at Bondi's Sharing Light",
-   "source": "NSW Government"
+   "value": "1,146,474",
+   "label": "Registered voters in Gambia, counting marbles into Sunday",
+   "source": "Reuters"
   }
  ],
  "stories": [
   {
-   "headline": "Modi closes police chiefs' conclave, visits Madurai temple",
-   "text": "Prime Minister Narendra Modi takes part on Sunday in the 61st All India Conference of police chiefs at IISER Tirupati, covering counter-terrorism, cyber threats and coastal security. He also visits the Subramaniya Swami Temple at Thiruparankundram in Madurai on Sunday.",
-   "source": "Press Information Bureau",
+   "headline": "Hadjar on pole as F1 finale settles third place",
+   "text": "Isack Hadjar starts from his first F1 pole, 0.117s ahead of champion Kimi Antonelli; lights out 13:00 UTC, 58 laps. The titles are settled, so the fight is for third: Russell 282, Hamilton 275, Norris 274, while Red Bull and McLaren tie 456-456 for third in the constructors' table.",
+   "source": "Reuters / Formula 1",
    "date": "6 December 2026",
-   "category": "India",
-   "scene": "Police chiefs conference hall, temple gopuram, map Tirupati to Madurai",
-   "url": "https://cracktarget.com/current-affairs-4-december-2026/"
+   "category": "Formula 1",
+   "scene": "Yas Marina at twilight, pole car leading, points chart 282-275-274",
+   "url": "https://www.reuters.com/sports/formula1/hadjar-takes-his-first-f1-pole-last-race-season-2026-12-05/"
   },
   {
    "headline": "OneWeb renewal set to launch: 32 satellites on a Falcon 9",
-   "text": "SpaceX is set to launch the first 32 next-generation OneWeb satellites from Vandenberg at 15:54 UTC on Sunday, the first OneWeb launch since October 2024. The Airbus-built batch opens a 669-satellite renewal of Eutelsat's broadband constellation.",
+   "text": "SpaceX is set to launch 32 next-generation OneWeb satellites from Vandenberg at 15:54 UTC on Sunday. The Airbus-built batch opens a 669-satellite renewal of Eutelsat's broadband constellation.",
    "source": "Eutelsat via The Defense News",
    "date": "6 December 2026",
    "category": "Space",
@@ -90,7 +90,7 @@
   },
   {
    "headline": "Chess title on the line: Gukesh must strike in Game 10",
-   "text": "Challenger Javokhir Sindarov leads champion Gukesh Dommaraju 5.5-3.5 with five games left as Game 10 begins in Geneva on Sunday. Gukesh has White and needs a win; Sindarov needs two more points to take the crown.",
+   "text": "Sindarov leads champion Gukesh 5.5-3.5 with five games left as Game 10 begins in Geneva on Sunday. Gukesh has White and needs a win; Sindarov needs two more points to take the crown.",
    "source": "Chess.com / FIDE",
    "date": "6 December 2026",
    "category": "Chess",
@@ -99,39 +99,39 @@
   },
   {
    "headline": "SMAT final Sunday: Baroda meet first-time finalists Andhra",
-   "text": "Baroda face Andhra in the Syed Mushtaq Ali Trophy final in Nagpur on Sunday afternoon. Andhra reached their first domestic final by chasing 204 against Punjab, while Baroda beat Vidarbha by seven wickets behind Jitesh Sharma's 51 off 17 balls.",
-   "source": "Cricfacts",
+   "text": "Baroda face Andhra in the SMAT final in Nagpur at 11:00 UTC on Sunday, both unbeaten in the Super League. Andhra reached their first domestic final by chasing 204/5 in 19.1 overs against Punjab, while Baroda beat Vidarbha by seven wickets behind Jitesh Sharma's 51 off 17 balls with 7 sixes.",
+   "source": "BCCI",
    "date": "6 December 2026",
    "category": "Cricket",
    "scene": "T20 trophy under lights, batsman hitting six, Nagpur stadium",
-   "url": "https://cricfacts.com/syed-mushtaq-ali-trophy-super-league-round-3-results/"
+   "url": "https://www.bcci.tv/matches/7cdad038-ac38-42db-ae15-101133a3b50e/tbc-vs-tbc"
   },
   {
    "headline": "North London derby: leaders Arsenal visit Spurs",
-   "text": "Premier League leaders Arsenal travel to Tottenham on Sunday, winless in four straight draws in all competitions. Arsenal have won the last five league derbies, but Roberto De Zerbi's Spurs, eighth and unbeaten in three, chase a statement win at home.",
-   "source": "Opta via The Analyst",
+   "text": "Leaders Arsenal travel to Tottenham at 16:30 GMT on Sunday, winless in four straight draws. Arsenal have won the last five league derbies, but Roberto De Zerbi's Spurs, eighth and unbeaten in three, chase a statement win at home.",
+   "source": "Premier League / Opta",
    "date": "6 December 2026",
    "category": "Football",
    "scene": "Split red-white stadium, derby crowd, league table leaders badge",
-   "url": "https://theanalyst.com/articles/tottenham-vs-arsenal-prediction-premier-league-preview-12-2026"
+   "url": "https://www.premierleague.com/en/matches/premier-league/2026-27?matchweek=14"
   },
   {
    "headline": "Bangkok rehearses: Grand Palace area closes for royal procession",
-   "text": "Bangkok holds a full-scale royal procession rehearsal on Sunday around the Grand Palace, Wat Pho and Sanam Luang ahead of ceremonies on 15-19 December. Sixteen roads face traffic management in morning and afternoon sessions.",
-   "source": "Thai Government via Travel And Tour World",
+   "text": "Bangkok closes the Grand Palace and Wat Phra Kaew on Sunday for a full-scale rehearsal of the royal cremation processions for Queen Sirikit, ahead of ceremonies on 15-19 December. Sixteen roads face traffic management in sessions from 06:30 to noon and 15:30 to 19:30, with the cremation day, 16 December, a special holiday.",
+   "source": "The Nation Thailand",
    "date": "6 December 2026",
    "category": "Asia",
    "scene": "Grand Palace spires, procession rehearsal, road closure signs",
-   "url": "https://www.travelandtourworld.com/news/article/thailand-bangkok-grand-palace-closure/"
+   "url": "https://bestofthailand.org/news/grand-palace-and-wat-phra-kaew-closed-to-visitors-on-6-december-2026"
   },
   {
    "headline": "Manchester Airport station shuts for £115m upgrade",
-   "text": "Manchester Airport railway station closes on Sunday as Network Rail starts a £115 million upgrade with a new utility bridge. The 29-hour engineering possession affects Northern, TransPennine Express and Transport for Wales passengers until Monday.",
-   "source": "Network Rail via Travel And Tour World",
+   "text": "Manchester Airport railway station closes all day on Sunday as Network Rail starts a £115 million upgrade, lifting a new utility bridge into place and extending platforms 1-3. The 29-hour possession ends on Monday, with replacement buses to Piccadilly and Victoria while the Metrolink tram line stays open.",
+   "source": "Network Rail",
    "date": "6 December 2026",
    "category": "Europe",
    "scene": "Airport station closed sign, engineers installing bridge, departure board",
-   "url": "https://www.travelandtourworld.com/news/article/manchester-airport-station-closure-disrupts-festive-travel-across-three-uk-nations/"
+   "url": "https://www.thesun.co.uk/travel/41205407/major-uk-station-closes-for-upgrade/"
   },
   {
    "headline": "Australia bakes: Birdsville heads for 46 degrees",
@@ -153,111 +153,111 @@
   },
   {
    "headline": "US South on storm watch: tornadoes, 70 mph winds, floods",
-   "text": "Severe storms threaten the southern United States on Sunday with possible tornadoes, wind gusts above 70 mph, heavy rainfall and power outages. Flood watches cover parts of the Southeast already hit by flooding this week.",
-   "source": "National Weather Service via Beinsure",
+   "text": "The Tennessee Valley and Deep South face Enhanced storm risk (Level 3 of 5) on Sunday, covering 13.5 million people. Damaging gusts above 75 mph are possible with a few tornadoes, one or two potentially strong, plus a Level 2 flash-flood risk.",
+   "source": "NOAA Storm Prediction Center",
    "date": "6 December 2026",
    "category": "Weather",
    "scene": "Storm clouds over southern US map, tornado warning polygon",
-   "url": "https://beinsure.com/n/natural-catastrophe-news/"
+   "url": "https://weather.com/2026/12/05/storms/severe/severe-weather-forecast-south-texas-tornadoes"
   },
   {
    "headline": "Euro 2028 road begins: qualifying draw in Belfast",
-   "text": "The Euro 2028 qualifying group-stage draw takes place in Belfast on Sunday, with England, Scotland, Wales and the Republic of Ireland drawn into separate groups. The draw sets the road to the finals co-hosted across the UK and Ireland.",
-   "source": "UEFA via Betinireland",
+   "text": "The Euro 2028 qualifying draw takes place at 17:00 GMT on Sunday at Belfast's ICC, splitting 54 teams into 12 groups, six of four and six of five. The four hosts and Northern Ireland are kept apart, with England in Pot 1 and Wales, Northern Ireland and Ireland in Pot 2.",
+   "source": "UEFA",
    "date": "6 December 2026",
    "category": "Football",
    "scene": "Draw bowls in Belfast, four home-nation flags, Euro trophy",
-   "url": "https://www.betinireland.ie/sports-betting/football/european-championship/"
+   "url": "https://www.uefa.com/euro2028/news/02ab-222391e639b1-eada623fd7a9-1000--uefa-euro-2028-qualifying-group-stage-draw-all-you-need-to/"
   },
   {
    "headline": "Lyon glows: Festival of Lights fills Sunday night",
-   "text": "Lyon's Festival of Lights transforms the city's landmarks with illuminated installations on Sunday evening, part of its 5-8 December run. Crowds fill the streets as projections wash over historic facades.",
-   "source": "Travel And Tour World",
+   "text": "Lyon's Festival of Lights runs from 18:00 to 22:00 on Sunday, the second of four evenings from 5 to 8 December. Twenty-seven artworks by artists of 14 nationalities light 21 sites across the Presqu'ile, Vieux Lyon and Fourviere, free to all.",
+   "source": "City of Lyon / Lyon Tourist Office",
    "date": "6 December 2026",
    "category": "Culture",
    "scene": "Lyon cathedral lit with colours, crowds with light sticks",
-   "url": "https://www.travelandtourworld.com/news/article/austria-and-european-nations-burst-into-festive-life-with-dazzling-december-events/"
+   "url": "https://en.visiterlyon.com/out-and-about/major-events/festival-of-lights/practical-info"
   },
   {
    "headline": "St Anton opens the Alpine season",
-   "text": "St Anton am Arlberg wraps up its winter opening celebrations on Sunday, welcoming skiers for the new Alpine season. The Tyrolean resort's 4-6 December programme closes with a full mountain in festive mode.",
-   "source": "Travel And Tour World",
+   "text": "St Anton am Arlberg closes its Stanton Ski Open on Sunday, three days of free ski tests, live music and food trucks marking the official start of winter. The Arlberg Safety Camp runs at Galzig on Sunday after the Ski Arlberg lifts opened for the season on 2 December.",
+   "source": "Ski Arlberg",
    "date": "6 December 2026",
    "category": "Culture",
    "scene": "Skiers on Alpine slopes, village lights, gondola",
-   "url": "https://www.travelandtourworld.com/news/article/austria-and-european-nations-burst-into-festive-life-with-dazzling-december-events/"
+   "url": "https://www.skiarlberg.at/en/st-anton/winter/season-start"
   },
   {
-   "headline": "Subang votes: simultaneous village elections on Sunday",
-   "text": "Villages across Subang regency in West Java hold simultaneous village-head elections on Sunday. West Java legislator Andhika Surya Gumilar urged residents to guard unity and healthy democracy through the contests.",
-   "source": "Pasundan Ekspres via WartaPurwakarta",
+   "headline": "Gambia counts marbles: Barrow awaits Sunday verdict",
+   "text": "Counting from Saturday's marble vote runs into Sunday, with the IEC expected to declare the result by Sunday night. President Adama Barrow seeks a third term against Ousainou Darboe after 1,146,474 registered voters cast marbles at 1,773 stations; a CepRass survey put Barrow on 37.9% and Darboe on 24.2%.",
+   "source": "Reuters / Associated Press",
    "date": "6 December 2026",
-   "category": "Indonesia",
-   "scene": "Village ballot box, queue of voters, West Java map pin",
-   "url": "https://wartapurwakarta.id/berita/jawa-barat/andhika-surya-gumilar-serukan-warga-subang-rawat-kerukunan-pada-pilkades-6-desember-2026"
+   "category": "World",
+   "scene": "Marble drums and counting trays, Gambian flag, results board",
+   "url": "https://www.reflector.com/news/national/polls-close-in-gambia-where-voters-use-marbles-not-ballots-and-president-barrow-seeks-a/article_23ea7423-debe-5af1-9f39-64e2e7ec8408.html"
   },
   {
-   "headline": "Tokyo tastes the sea: Fish-1 Grand Prix at Odaiba",
-   "text": "The 12th JF Fish-1 Grand Prix runs on Sunday at Odaiba in Tokyo, centred on a domestic seafood cooking competition. The event, part of Fish Japan Festa 2026, promotes local fish and Japan's fishing cooperatives.",
-   "source": "JF Zengyoren via The Seafood Intelligence",
+   "headline": "Reko Diq silent Sunday after rescue ends with 8 dead",
+   "text": "The rescue ended late on Saturday with 7 gunmen dead and 1,000+ workers evacuated, but 8 hostages were killed. Barrick has suspended all operations at the mine, leaving the Balochistan site silent on Sunday as families are notified.",
+   "source": "Associated Press / Barrick",
    "date": "6 December 2026",
-   "category": "Japan",
-   "scene": "Chefs plating fish dishes, Odaiba skyline, fishing boats",
-   "url": "https://www.theseafoodintelligence.com/en/news/jf12fish-1126-cd5db7"
+   "category": "World",
+   "scene": "Desert mine at dawn, empty camp, flags lowered",
+   "url": "https://www.wamc.org/2026-12-05/pakistani-official-says-5-killed-in-balochistan-mine-camp-attack-and-many-held-hostage"
   },
   {
-   "headline": "China FA Cup final: Shanghai SIPG face Yunnan Yukun",
-   "text": "Shanghai SIPG meet Yunnan Yukun in the Chinese FA Cup final on Sunday. The trophy match headlines a packed Sunday of cup finals across Asia and South America.",
-   "source": "Livescores",
+   "headline": "China FA Cup final: Shanghai Port chase second title in Suzhou",
+   "text": "Shanghai Port meet Yunnan Yukun in the Chinese FA Cup final at 11:00 UTC on Sunday at Suzhou Olympic Sports Centre. It is Port's fourth final and Yunnan's first in the cup's 70th edition, with the winner taking an AFC Champions League Elite place.",
+   "source": "Chinese Football Association",
    "date": "6 December 2026",
    "category": "Football",
    "scene": "FA Cup trophy, Shanghai skyline, two team crests",
-   "url": "https://www.livescores.com/football/2026-12-06/"
+   "url": "https://sportxg.com/news/external-c0f93a10ec35a67f488ac727fbbde49af0bc4758f61f71877e19a57c8d05ab4e?from=related"
   },
   {
-   "headline": "Copa do Brasil final: Gremio host Palmeiras",
-   "text": "Gremio host Palmeiras in the Copa do Brasil final on Sunday evening. Brazil's cup decider caps a Sunday that also features league derbies in England, Spain and Germany.",
-   "source": "Wingjay",
+   "headline": "Copa do Brasil final: first single-match decider in Brasilia",
+   "text": "Gremio meet Palmeiras at 19:00 UTC on Sunday at the Mane Garrincha in Brasilia, the first single-match final in the Copa do Brasil's 38 editions. More than 68,000 tickets are sold, the champions take R$78 million and a Libertadores group-stage place, and Gremio arrive fresh from escaping relegation in 16th.",
+   "source": "CBF",
    "date": "6 December 2026",
    "category": "Football",
    "scene": "Brazilian stadium at night, cup trophy, blue and green scarves",
-   "url": "https://wingjay.com/date/2026-12-06/?all=1"
+   "url": "https://athletistic.com/gremio-vs-palmeiras-to-meet-in-copa-do-brasil-final/"
   },
   {
    "headline": "Tyne-Wear derby day: Newcastle host Sunderland",
-   "text": "Newcastle United host Sunderland on Sunday in one of English football's fiercest derbies. The lunchtime clash warms up a Premier League Sunday closed by the north London derby.",
-   "source": "Livescores",
+   "text": "Newcastle United host Sunderland at 14:00 GMT on Sunday in one of English football's fiercest derbies. The lunchtime clash opens a Premier League Sunday that closes with the north London derby.",
+   "source": "Premier League",
    "date": "6 December 2026",
    "category": "Football",
    "scene": "Black-and-white and red-and-white scarves, derby stadium",
-   "url": "https://www.livescores.com/football/2026-12-06/"
+   "url": "https://www.premierleague.com/en/matches/premier-league/2026-27?matchweek=14"
   },
   {
    "headline": "Real Madrid travel to Athletic Club on Sunday",
-   "text": "Athletic Club host Real Madrid in La Liga on Sunday afternoon at San Mames. Atletico Madrid against Real Betis closes the Spanish Sunday programme in the evening.",
-   "source": "Livescores",
+   "text": "Athletic Club host Real Madrid at 15:15 UTC on Sunday at San Mames, where Madrid have won nine of the last 11 league meetings and arrive from a 4-0 win at Real Sociedad. Third-placed Atletico Madrid host fourth-placed Real Betis at 20:00 UTC to close the Spanish Sunday.",
+   "source": "LALIGA",
    "date": "6 December 2026",
    "category": "Football",
    "scene": "San Mames stadium, red-white stripes, La Liga ball",
-   "url": "https://www.livescores.com/football/2026-12-06/"
+   "url": "https://www.laliga.com/en-US"
   },
   {
    "headline": "Revierderby: Schalke host Dortmund",
-   "text": "Schalke 04 host Borussia Dortmund in the Bundesliga's Revierderby on Sunday. The Ruhr rivalry headlines Germany's Sunday, with Elversberg against Stuttgart to follow.",
-   "source": "Wingjay",
+   "text": "Schalke 04 host Borussia Dortmund at 14:30 UTC on Sunday at the sold-out VELTINS-Arena, the first Revierderby in 1,366 days and the clubs' 101st Bundesliga meeting. Sixteenth-placed Schalke chase a first home goal of the season against their Ruhr rivals.",
+   "source": "Bundesliga",
    "date": "6 December 2026",
    "category": "Football",
    "scene": "Ruhr derby crowd, blue and yellow flares",
-   "url": "https://wingjay.com/date/2026-12-06/?all=1"
+   "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/12/fc-schalke-04-vs-borussia-dortmund/liveticker"
   },
   {
    "headline": "Big Blue Sunday: Sydney FC host Melbourne Victory",
-   "text": "Sydney FC host Melbourne Victory in the A-League's Big Blue on Sunday evening at Allianz Stadium. Earlier, Wellington Phoenix host Adelaide United in Sunday's first match.",
-   "source": "Australian Entertainment News",
+   "text": "Sydney FC host Melbourne Victory in the season's first Big Blue at 06:00 UTC on Sunday at Allianz Stadium. Sydney are unbeaten at home, while Victory arrive on four straight league draws after beating the Sky Blues in the Australia Cup semi-final.",
+   "source": "Sydney FC / A-League",
    "date": "6 December 2026",
    "category": "Football",
    "scene": "Allianz Stadium, sky blue vs navy scarves",
-   "url": "https://www.australianentertainmentnews.com/articles/weekend-highlights-4-6-december-2026.html"
+   "url": "https://sydneyfc.com/news/rhyan-grant-sydney-fc-big-blue-bondi-tributes/"
   },
   {
    "headline": "World premiere in New York: Einhorn's 'The Radiant Ground'",
@@ -314,13 +314,13 @@
    "url": "https://www.globenewswire.com/news-release/2026/12/03/3415284/0/en/allarity-therapeutics-to-be-featured-on-fox-business-network-s-health-uncensored-with-dr-drew.html"
   },
   {
-   "headline": "Hornbill Festival fills Kisama on Sunday",
-   "text": "Nagaland's 27th Hornbill Festival continues at Kisama on Sunday, showcasing Naga tribal culture, crafts and food. President Droupadi Murmu inaugurated the festival on 1 December, and Sunday crowds pack the heritage village.",
-   "source": "Vision Educare / PIB",
+   "headline": "Ukraine counts Saturday's toll as power cuts bite Sunday",
+   "text": "Saturday's strikes killed at least 12, hit the Kaniv dam; 25 missiles downed, 123 drones launched. Nationwide electricity restrictions stay in force on Sunday as the EU's Kaja Kallas warns the attacks could amount to war crimes.",
+   "source": "Reuters",
    "date": "6 December 2026",
-   "category": "Culture",
-   "scene": "Naga dancers in traditional dress, festival village, hornbill motif",
-   "url": "https://www.visioneducare.com/current-affairs/2026/12"
+   "category": "World",
+   "scene": "Dam and darkened city blocks, air-defence trails, power-cut map",
+   "url": "https://ktwb.com/2026/12/05/four-killed-by-russian-attacks-on-ukraine-zelenskiy-says/"
   },
   {
    "headline": "Delhi's city-wide Biennale draws Sunday crowds",
@@ -333,59 +333,59 @@
   },
   {
    "headline": "Sheffield Shield Sunday: NSW and WA close at the SCG",
-   "text": "New South Wales and Western Australia close out their Sheffield Shield match at the SCG on Sunday. The four-day contest ends a big Australian cricket weekend after Saturday's WBBL final.",
-   "source": "Australian Entertainment News",
+   "text": "Day four of the Sheffield Shield on Sunday closes the last round before the Big Bash break, with one Test squad spot still open. New South Wales (405 and 4-64) lead Western Australia (451) by 18 runs with six wickets left at the SCG, Tasmania need 313 with nine wickets in hand in Adelaide, and Victoria meet Queensland at the MCG.",
+   "source": "Cricket Australia",
    "date": "6 December 2026",
    "category": "Cricket",
    "scene": "SCG pitch, red ball, white-clad fielders",
-   "url": "https://www.australianentertainmentnews.com/articles/weekend-highlights-4-6-december-2026.html"
+   "url": "https://www.cricket.com.au/matches"
   }
  ],
  "also": [
   {
    "headline": "Everton host Fulham in Sunday's early Premier League game",
    "text": "Everton meet Fulham at 14:00 GMT on Sunday as the Premier League's Sunday programme opens alongside the Tyne-Wear derby.",
-   "source": "Livescores",
+   "source": "Premier League",
    "date": "6 December 2026",
    "category": "Football",
    "scene": "Goodison-style stadium, blue scarves",
-   "url": "https://www.livescores.com/football/2026-12-06/"
+   "url": "https://www.premierleague.com/en/matches/premier-league/2026-27?matchweek=14"
   },
   {
    "headline": "Nobel Week Lights glow over Stockholm",
-   "text": "Stockholm's Nobel Week Lights festival illuminates the city on Sunday evening, running 5-13 December ahead of Nobel Prize week.",
-   "source": "Travel And Tour World",
+   "text": "Stockholm's Nobel Week Lights festival runs 5-13 December with 19 artworks in the city centre and Tensta, lit 16:00-22:00 and free to all. The 2026 edition marks the Nobel Prize's 125th anniversary, with Together Forward projected on Stockholm City Hall.",
+   "source": "Nobel Prize Museum",
    "date": "6 December 2026",
    "category": "Culture",
    "scene": "Stockholm old town lit with projections",
-   "url": "https://www.travelandtourworld.com/news/article/austria-and-european-nations-burst-into-festive-life-with-dazzling-december-events/"
+   "url": "https://www.nobelprizemuseum.se/en/nobel-week-lights/"
   },
   {
-   "headline": "Monza beat Como 2-0, reported Sunday in Jakarta",
-   "text": "Monza beat Como 2-0 at Stadio Brianteo, a result reported on Sunday in Jakarta that keeps Cesc Fabregas's Como fifth and out of Serie A's top four.",
-   "source": "Topik.id",
+   "headline": "F2 title decider: Dunne leads Tsolov by 3 points",
+   "text": "Alex Dunne (223) leads Nikola Tsolov (220) into Sunday's 09:15 UTC Formula 2 feature race in Abu Dhabi, with Rafael Camara on 207. A Saturday penalty reshuffled the sprint and left three drivers able to take the title.",
+   "source": "Formula 1",
+   "date": "6 December 2026",
+   "category": "Formula 2",
+   "scene": "F2 cars at Yas Marina, points chart 223-220-207",
+   "url": "https://www.formula1.com/en/latest/article/the-state-of-play-in-f2-as-title-deciding-abu-dhabi-weekend-awaits.1E5WTqCbAguTwOMaiGrFAU"
+  },
+  {
+   "headline": "Elversberg host Stuttgart to close Bundesliga Sunday",
+   "text": "SV Elversberg host VfB Stuttgart at 16:30 UTC on Sunday, the second Bundesliga fixture after the Revierderby in Gelsenkirchen.",
+   "source": "Bundesliga",
    "date": "6 December 2026",
    "category": "Football",
-   "scene": "Serie A stadium, 2-0 scoreboard",
-   "url": "https://www.topik.id/"
+   "scene": "Small German stadium, evening floodlights",
+   "url": "https://www.bundesliga.com/en/bundesliga/matchday"
   },
   {
-   "headline": "United lead Coventry 3-0 at half-time, reported Sunday",
-   "text": "Manchester United led Coventry City 3-0 at half-time with two goals from Matheus Cunha and one from Bruno Fernandes, reported on Sunday in Jakarta after supporters delayed the team bus.",
-   "source": "Topik.id",
+   "headline": "Beach Soccer AFCON final: Senegal face first-time finalists Morocco",
+   "text": "Hosts and five-time defending champions Senegal meet Morocco, in their first final, at 18:30 UTC in Saly on Sunday. Both finalists have already qualified for the 2027 FIFA Beach Soccer World Cup.",
+   "source": "CAF via North Africa Post",
    "date": "6 December 2026",
    "category": "Football",
-   "scene": "Red stadium, 3-0 half-time board",
-   "url": "https://www.topik.id/"
-  },
-  {
-   "headline": "Telesat's $1.71bn loans mature Sunday under standstill",
-   "text": "About $1.71 billion of Telesat GEO term loans and secured notes mature on Sunday under a lender standstill running to 18 January 2027.",
-   "source": "Akros",
-   "date": "6 December 2026",
-   "category": "Markets",
-   "scene": "Satellite dish, loan document, calendar",
-   "url": "https://www.akrostec.com/indices/ASHGSPCE/events"
+   "scene": "Beach soccer stadium at dusk, bicycle kick, Senegal and Morocco flags",
+   "url": "https://northafricapost.com/102089-beach-soccer-afcon-morocco-qualify-for-final-secure-2027-world-cup-berth.html"
   },
   {
    "headline": "Plymouth Parkway host Barnet in sold-out FA Cup tie",

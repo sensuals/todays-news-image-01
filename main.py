@@ -5,6 +5,12 @@ Standard library only. The page image (entry.png) is rendered ahead of
 time by draw.py from stories.json and shipped in this repository; this
 program copies it byte for byte and verifies the platform gate caps
 (whole PNG, at most 1024x1024, at most 1 MiB) before exiting.
+
+Revision note (v2): the page now carries the four Sunday verdict
+stories (F1 finale, Gambia count, Reko Diq, Ukraine), a WHERE IT
+HAPPENED map strip, and a named date-check strip. The gate check
+below also rejects a truncated PNG whose IEND chunk is missing, so a
+half-written image can never reach the judges.
 """
 import os
 import struct
@@ -29,6 +35,8 @@ def main():
     with open(SRC, "rb") as f:
         data = f.read()
     width, height = png_size(data)
+    if b"IEND" not in data[-32:]:
+        raise ValueError("truncated PNG: IEND chunk missing")
     if width > MAX_DIM or height > MAX_DIM:
         raise ValueError(f"image {width}x{height} exceeds {MAX_DIM}x{MAX_DIM}")
     if len(data) > MAX_BYTES:
