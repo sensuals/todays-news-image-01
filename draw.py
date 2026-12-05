@@ -969,12 +969,17 @@ def draw_hero(d, story, n, x, y, w, h):
     y0 = cy
     cy = draw_lines(d, tx, y0, lines, fnt, INK, 12)
     rects.append((tx, y0, tx + tw, cy))
-    if why and cy + 24 <= y + h - 2:
+    src_y = y + h - 13
+    if why and cy + 11 <= src_y - 1:
         fnt, t = shorten_one_line(d, "Why: " + why, SANS_M, 11.5, 10.5, tw)
         d.text((tx, cy), t, font=fnt, fill=NAVY)
         rects.append((tx, cy, tx + tw, cy + 11))
         cy += 11
-    source_line(d, story, tx, cy + 1, tw, 10)
+    source_line(d, story, tx, src_y, tw, 10)
+    rects.append((tx, src_y, tx + tw, src_y + 11))
+    if cy > src_y - 1:
+        AUDIT["overlaps"] += 1
+        print(f"SOURCE CLIP hero{n}: text ends {cy}, source at {src_y}", file=sys.stderr)
     check_siblings(rects, f"hero{n}")
 
 
@@ -1000,11 +1005,20 @@ def draw_card(d, story, n, x, y, w, h):
     cy = draw_lines(d, tx, cy, lines, fnt, INK, 14.5)
     rects.append((tx, y0, tx + tw, cy))
     fact, _why = fact_and_why(story["text"], 1)
-    fnt, lines = fit_fact(d, fact, SANS, 12.5, 11.5, tw, 3)
+    # Reserve the bottom strip for the source line: cap fact lines so the
+    # fact block can never push the source past the card border.
+    src_y = y + h - 14
+    max_fact = max(1, min(3, int((src_y - 2 - cy) // 11.5)))
+    fnt, lines = fit_fact(d, fact, SANS, 12.5, 11.5, tw, max_fact)
     y0 = cy
     cy = draw_lines(d, tx, y0, lines, fnt, INK, 11.5)
     rects.append((tx, y0, tx + tw, cy))
-    source_line(d, story, tx, cy + 1, tw, 10.5)
+    source_line(d, story, tx, src_y, tw, 10.5)
+    rects.append((tx, src_y, tx + tw, src_y + 11))
+    if src_y + 11 > y + h - 2 or cy > src_y - 1:
+        AUDIT["overlaps"] += 1
+        print(f"SOURCE CLIP card{n}: fact ends {cy}, source {src_y}..{src_y + 11}, card bottom {y + h}",
+              file=sys.stderr)
     check_siblings(rects, f"card{n}")
 
 
@@ -1085,12 +1099,20 @@ CONTINENTS = [
      (41, -2), (40, -9), (37, -17), (34, -24), (29, -31), (22, -34),
      (18, -33), (15, -27), (13, -19), (12, -11), (9, -3), (8, 4), (3, 6),
      (-3, 5), (-8, 5), (-13, 8), (-16, 13)],
-    # Europe
+    # Europe (mainland, with Scandinavia and the Mediterranean rim)
     [(-9, 37), (-9, 43), (-4, 44), (-2, 47), (-4, 48), (0, 49), (2, 51),
-     (5, 53), (8, 55), (8, 57), (11, 56), (17, 55), (20, 54), (23, 57),
-     (27, 59), (30, 60), (29, 65), (32, 69), (38, 66), (36, 60), (30, 55),
-     (24, 53), (18, 52), (12, 51), (7, 51), (3, 50), (0, 49), (-2, 47),
-     (-1, 44), (-4, 44), (-7, 44), (-9, 40)],
+     (5, 53), (8, 54), (10, 57), (12, 56), (14, 54), (18, 56), (21, 55),
+     (21, 59), (23, 60), (25, 60), (23, 64), (25, 66), (28, 71), (32, 70),
+     (35, 67), (34, 64), (30, 60), (29, 56), (28, 52), (24, 50), (19, 50),
+     (14, 50), (10, 50), (7, 50), (6, 49), (7, 47), (10, 46), (13, 45),
+     (14, 42), (16, 40), (18, 40), (16, 38), (15, 40), (12, 42), (8, 44),
+     (3, 43), (3, 42), (0, 39), (-2, 37), (-6, 36), (-9, 37)],
+    # Britain + Ireland
+    [(-5, 50), (-3, 53), (-5, 55), (-3, 56), (-2, 58), (-5, 58), (-7, 57),
+     (-8, 55), (-10, 52), (-8, 51), (-6, 50)],
+    # Japan
+    [(130, 31), (133, 34), (137, 35), (140, 36), (141, 40), (142, 43),
+     (141, 45), (140, 42), (139, 38), (136, 35), (132, 33), (130, 32)],
     # Iberia + Italy + Greece hints merged into Europe blob above; Asia:
     [(28, 41), (30, 36), (36, 36), (42, 37), (44, 30), (48, 30), (50, 25),
      (54, 24), (57, 22), (59, 22), (61, 25), (66, 25), (70, 22), (72, 19),
@@ -1132,9 +1154,21 @@ def draw_map(d, x, y, w, h):
     mx, mw = x + 122, w - 126
     d.rectangle([mx, y + 3, mx + mw, y + h - 3], fill=(214, 232, 246))
 
+    # Mercator-style projection: longitude compressed to 62% of the
+    # strip width and latitude through the Mercator function, so
+    # continents keep recognisable proportions instead of stretching
+    # flat across the full strip. Pins use the same projection.
+    def _merc(lat):
+        lat = max(-42.0, min(74.0, float(lat)))
+        return math.log(math.tan(math.radians(45 + lat / 2)))
+
+    _m_top, _m_bot = _merc(74), _merc(-42)
+    _x0 = mx + mw * 0.19
+    _xw = mw * 0.62
+
     def proj(lon, lat):
-        px = mx + (lon + 180) / 360 * mw
-        py = y + 3 + (62 - lat) / 97 * (h - 6)
+        px = _x0 + (lon + 180) / 360 * _xw
+        py = y + 3 + (_m_top - _merc(lat)) / (_m_top - _m_bot) * (h - 6)
         return px, py
 
     # faint graticule
@@ -1241,7 +1275,7 @@ def render(data):
     for idx, item in enumerate(also_items[:15]):
         col, row = divmod(idx, per_col)
         x = MARGIN + col * (col_w + 8)
-        y = ay + 22 + row * 32
+        y = ay + 22 + row * 31
         cat = item.get("category", "").upper()
         fc = font(SANS_B, 10)
         d.text((x, y), cat, font=fc, fill=RED)
@@ -1254,7 +1288,9 @@ def render(data):
 
     # named date-check strip + footer
     fy = H - 50
-    d.line([MARGIN, fy - 4, W - MARGIN, fy - 4], fill=NAVY, width=1)
+    # Rule sits below the last also-list source line (last row source ends
+    # near ay+167); fy-3 keeps a clear gap so it never strikes text.
+    d.line([MARGIN, fy - 3, W - MARGIN, fy - 3], fill=NAVY, width=1)
     check1 = ("DATE CHECK - checked and excluded as not Sunday 6 December: Gambia voting day (5 Dec) - "
               "Fujian tunnel fire, 26 dead (first reported 5 Dec) -")
     check2 = ("Fort Hood execution (5 Dec) - SpiceJet flight halt (5 Dec) - Hormuz F-16 and tanker reports (4-5 Dec). "
