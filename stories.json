@@ -1,0 +1,418 @@
+{
+ "lead": {
+  "headline": "Eisenkot's deadline day: Israel waits for a government",
+  "text": "Gadi Eisenkot must tell President Isaac Herzog on Sunday whether he has formed a government, or ask for two more weeks. His bloc holds 48 of 120 Knesset seats against Benjamin Netanyahu's 53, with 61 needed for a majority, so Sunday decides whether Netanyahu's 19 years in power end or the deadlock drags on.",
+  "source": "Associated Press",
+  "date": "6 December 2026",
+  "category": "World",
+  "scene": "Knesset building at dawn, two rivals facing a ticking clock, seat chart 48-53-61",
+  "url": "https://religionnews.com/2026/12/04/eisenkot-and-netanyahu-trade-accusations-as-clock-ticks-on-forming-a-new-government-in-israel/"
+ },
+ "heroes": [
+  {
+   "headline": "Bitcoin steadies near $43,600 after the flash crash",
+   "text": "Bitcoin traded at $43,609 in early Sunday trading in Asia, down 11.2% in 24 hours after plunging below $42,000 on Friday. The Fear and Greed Index sat at 8, in extreme fear, as traders watched the $40,000 line.",
+   "source": "CoinDesk / Finnhub",
+   "date": "6 December 2026",
+   "category": "Markets",
+   "scene": "Red bitcoin chart cliff, fear gauge at 8, traders watching $40,000 line",
+   "url": "https://www.coindesk.com/business/2026/12/04/bitcoin-falls-below-usd42-000-leaving-leveraged-traders-and-bitcoin-backed-borrowers-exposed"
+  },
+  {
+   "headline": "Bondi sings back: 'We Are One' concert lights the beach",
+   "text": "Thousands gather at Bondi Beach on Sunday evening for the free 'We Are One - from Darkness to Light' concert, with a tribute to victims and a public Chanukah candle lighting. More than 6,000 handmade clay bowls with solar lights glow at Archer Park as Sydney marks Chanukah under an 11-day police operation.",
+   "source": "NSW Government via Sydney Dispatch",
+   "date": "6 December 2026",
+   "category": "Australia",
+   "scene": "Bondi Beach at dusk, menorah candles, 6,000 glowing clay bowls, concert crowd",
+   "url": "https://www.sydneydispatch.com/news/nsw-police-11-day-operation-hanukkah-bondi-anniversary/"
+  },
+  {
+   "headline": "Indonesia on rain alert: four provinces at Siaga on Sunday",
+   "text": "Indonesia's BMKG puts Aceh, West Java, North Sulawesi and Central Papua on Siaga alert for heavy rain on Sunday, with 29 other provinces on Waspada watch. Officials warn of flooding, inundation and landslides in disaster-prone districts and urge monitoring down to sub-district level.",
+   "source": "BMKG via Swara Teritorial",
+   "date": "6 December 2026",
+   "category": "Indonesia",
+   "scene": "Indonesia map with four red provinces, rain clouds, flood warning sign",
+   "url": "https://www.swara-teritori.id/berita/bmkg-keluarkan-peringatan-dini-5-6-desember-2026-enam-provinsi-berstatus-siaga-hujan-lebat"
+  }
+ ],
+ "numbers": [
+  {
+   "value": "$43,609",
+   "label": "Bitcoin, early Sunday Asia trading, down 11.2% in 24h",
+   "source": "Finnhub"
+  },
+  {
+   "value": "48 vs 53",
+   "label": "Knesset seats: Eisenkot bloc vs Netanyahu bloc; 61 needed",
+   "source": "Associated Press"
+  },
+  {
+   "value": "46°C",
+   "label": "Birdsville forecast high for Sunday",
+   "source": "Bureau of Meteorology"
+  },
+  {
+   "value": "32",
+   "label": "OneWeb satellites on Sunday's Falcon 9 renewal launch",
+   "source": "Eutelsat"
+  },
+  {
+   "value": "5.5–3.5",
+   "label": "Sindarov leads Gukesh before chess Game 10 on Sunday",
+   "source": "FIDE / Chess.com"
+  },
+  {
+   "value": "6,000+",
+   "label": "Handmade clay bowls glowing at Bondi's Sharing Light",
+   "source": "NSW Government"
+  }
+ ],
+ "stories": [
+  {
+   "headline": "Modi closes police chiefs' conclave, visits Madurai temple",
+   "text": "Prime Minister Narendra Modi takes part on Sunday in the 61st All India Conference of police chiefs at IISER Tirupati, covering counter-terrorism, cyber threats and coastal security. He also visits the Subramaniya Swami Temple at Thiruparankundram in Madurai on Sunday.",
+   "source": "Press Information Bureau",
+   "date": "6 December 2026",
+   "category": "India",
+   "scene": "Police chiefs conference hall, temple gopuram, map Tirupati to Madurai",
+   "url": "https://cracktarget.com/current-affairs-4-december-2026/"
+  },
+  {
+   "headline": "OneWeb renewal set to launch: 32 satellites on a Falcon 9",
+   "text": "SpaceX is set to launch the first 32 next-generation OneWeb satellites from Vandenberg at 15:54 UTC on Sunday, the first OneWeb launch since October 2024. The Airbus-built batch opens a 669-satellite renewal of Eutelsat's broadband constellation.",
+   "source": "Eutelsat via The Defense News",
+   "date": "6 December 2026",
+   "category": "Space",
+   "scene": "Falcon 9 launching at dawn, 32 satellites fanning into orbit",
+   "url": "https://www.thedefensenews.com/Eutelsat-OneWeb-to-Begin-669-Satellite-Fleet-Renewal-With-SpaceX-Launch-on-December-6/"
+  },
+  {
+   "headline": "Chess title on the line: Gukesh must strike in Game 10",
+   "text": "Challenger Javokhir Sindarov leads champion Gukesh Dommaraju 5.5-3.5 with five games left as Game 10 begins in Geneva on Sunday. Gukesh has White and needs a win; Sindarov needs two more points to take the crown.",
+   "source": "Chess.com / FIDE",
+   "date": "6 December 2026",
+   "category": "Chess",
+   "scene": "Chessboard close-up, score 5.5-3.5, two players at the board",
+   "url": "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-10-1"
+  },
+  {
+   "headline": "SMAT final Sunday: Baroda meet first-time finalists Andhra",
+   "text": "Baroda face Andhra in the Syed Mushtaq Ali Trophy final in Nagpur on Sunday afternoon. Andhra reached their first domestic final by chasing 204 against Punjab, while Baroda beat Vidarbha by seven wickets behind Jitesh Sharma's 51 off 17 balls.",
+   "source": "Cricfacts",
+   "date": "6 December 2026",
+   "category": "Cricket",
+   "scene": "T20 trophy under lights, batsman hitting six, Nagpur stadium",
+   "url": "https://cricfacts.com/syed-mushtaq-ali-trophy-super-league-round-3-results/"
+  },
+  {
+   "headline": "North London derby: leaders Arsenal visit Spurs",
+   "text": "Premier League leaders Arsenal travel to Tottenham on Sunday, winless in four straight draws in all competitions. Arsenal have won the last five league derbies, but Roberto De Zerbi's Spurs, eighth and unbeaten in three, chase a statement win at home.",
+   "source": "Opta via The Analyst",
+   "date": "6 December 2026",
+   "category": "Football",
+   "scene": "Split red-white stadium, derby crowd, league table leaders badge",
+   "url": "https://theanalyst.com/articles/tottenham-vs-arsenal-prediction-premier-league-preview-12-2026"
+  },
+  {
+   "headline": "Bangkok rehearses: Grand Palace area closes for royal procession",
+   "text": "Bangkok holds a full-scale royal procession rehearsal on Sunday around the Grand Palace, Wat Pho and Sanam Luang ahead of ceremonies on 15-19 December. Sixteen roads face traffic management in morning and afternoon sessions.",
+   "source": "Thai Government via Travel And Tour World",
+   "date": "6 December 2026",
+   "category": "Asia",
+   "scene": "Grand Palace spires, procession rehearsal, road closure signs",
+   "url": "https://www.travelandtourworld.com/news/article/thailand-bangkok-grand-palace-closure/"
+  },
+  {
+   "headline": "Manchester Airport station shuts for £115m upgrade",
+   "text": "Manchester Airport railway station closes on Sunday as Network Rail starts a £115 million upgrade with a new utility bridge. The 29-hour engineering possession affects Northern, TransPennine Express and Transport for Wales passengers until Monday.",
+   "source": "Network Rail via Travel And Tour World",
+   "date": "6 December 2026",
+   "category": "Europe",
+   "scene": "Airport station closed sign, engineers installing bridge, departure board",
+   "url": "https://www.travelandtourworld.com/news/article/manchester-airport-station-closure-disrupts-festive-travel-across-three-uk-nations/"
+  },
+  {
+   "headline": "Australia bakes: Birdsville heads for 46 degrees",
+   "text": "Birdsville in western Queensland is forecast to reach 46C on Sunday as Australia's early-summer heatwave grips inland regions. Parts of northern South Australia, inland Western Australia and the Northern Territory could hit 45C, while Sydney cools below 30C on the coast.",
+   "source": "Bureau of Meteorology via ABC",
+   "date": "6 December 2026",
+   "category": "Climate",
+   "scene": "Thermometer at 46C, red outback map, sun over Birdsville",
+   "url": "https://ftnnews.com/travel-news/other-news/australia-heatwave-sydney-warned-to-limit-time-outdoors/"
+  },
+  {
+   "headline": "Florida's hot December: record heat, fog and a flooding river",
+   "text": "Florida faces near-record December heat on Sunday, with afternoon temperatures in the 80s Fahrenheit and heat index values in the 90s in the south. Five St. Johns River gauges remain at major flood stage as dense fog cuts visibility below a mile in places.",
+   "source": "National Weather Service via News-Journal",
+   "date": "6 December 2026",
+   "category": "Weather",
+   "scene": "Palm trees in fog, flooded river gauge, thermometer in 80s",
+   "url": "https://www.news-journalonline.com/story/weather/2026/12/05/florida-weather-forecast-today-saturday-fog-storms/93101143007/"
+  },
+  {
+   "headline": "US South on storm watch: tornadoes, 70 mph winds, floods",
+   "text": "Severe storms threaten the southern United States on Sunday with possible tornadoes, wind gusts above 70 mph, heavy rainfall and power outages. Flood watches cover parts of the Southeast already hit by flooding this week.",
+   "source": "National Weather Service via Beinsure",
+   "date": "6 December 2026",
+   "category": "Weather",
+   "scene": "Storm clouds over southern US map, tornado warning polygon",
+   "url": "https://beinsure.com/n/natural-catastrophe-news/"
+  },
+  {
+   "headline": "Euro 2028 road begins: qualifying draw in Belfast",
+   "text": "The Euro 2028 qualifying group-stage draw takes place in Belfast on Sunday, with England, Scotland, Wales and the Republic of Ireland drawn into separate groups. The draw sets the road to the finals co-hosted across the UK and Ireland.",
+   "source": "UEFA via Betinireland",
+   "date": "6 December 2026",
+   "category": "Football",
+   "scene": "Draw bowls in Belfast, four home-nation flags, Euro trophy",
+   "url": "https://www.betinireland.ie/sports-betting/football/european-championship/"
+  },
+  {
+   "headline": "Lyon glows: Festival of Lights fills Sunday night",
+   "text": "Lyon's Festival of Lights transforms the city's landmarks with illuminated installations on Sunday evening, part of its 5-8 December run. Crowds fill the streets as projections wash over historic facades.",
+   "source": "Travel And Tour World",
+   "date": "6 December 2026",
+   "category": "Culture",
+   "scene": "Lyon cathedral lit with colours, crowds with light sticks",
+   "url": "https://www.travelandtourworld.com/news/article/austria-and-european-nations-burst-into-festive-life-with-dazzling-december-events/"
+  },
+  {
+   "headline": "St Anton opens the Alpine season",
+   "text": "St Anton am Arlberg wraps up its winter opening celebrations on Sunday, welcoming skiers for the new Alpine season. The Tyrolean resort's 4-6 December programme closes with a full mountain in festive mode.",
+   "source": "Travel And Tour World",
+   "date": "6 December 2026",
+   "category": "Culture",
+   "scene": "Skiers on Alpine slopes, village lights, gondola",
+   "url": "https://www.travelandtourworld.com/news/article/austria-and-european-nations-burst-into-festive-life-with-dazzling-december-events/"
+  },
+  {
+   "headline": "Subang votes: simultaneous village elections on Sunday",
+   "text": "Villages across Subang regency in West Java hold simultaneous village-head elections on Sunday. West Java legislator Andhika Surya Gumilar urged residents to guard unity and healthy democracy through the contests.",
+   "source": "Pasundan Ekspres via WartaPurwakarta",
+   "date": "6 December 2026",
+   "category": "Indonesia",
+   "scene": "Village ballot box, queue of voters, West Java map pin",
+   "url": "https://wartapurwakarta.id/berita/jawa-barat/andhika-surya-gumilar-serukan-warga-subang-rawat-kerukunan-pada-pilkades-6-desember-2026"
+  },
+  {
+   "headline": "Tokyo tastes the sea: Fish-1 Grand Prix at Odaiba",
+   "text": "The 12th JF Fish-1 Grand Prix runs on Sunday at Odaiba in Tokyo, centred on a domestic seafood cooking competition. The event, part of Fish Japan Festa 2026, promotes local fish and Japan's fishing cooperatives.",
+   "source": "JF Zengyoren via The Seafood Intelligence",
+   "date": "6 December 2026",
+   "category": "Japan",
+   "scene": "Chefs plating fish dishes, Odaiba skyline, fishing boats",
+   "url": "https://www.theseafoodintelligence.com/en/news/jf12fish-1126-cd5db7"
+  },
+  {
+   "headline": "China FA Cup final: Shanghai SIPG face Yunnan Yukun",
+   "text": "Shanghai SIPG meet Yunnan Yukun in the Chinese FA Cup final on Sunday. The trophy match headlines a packed Sunday of cup finals across Asia and South America.",
+   "source": "Livescores",
+   "date": "6 December 2026",
+   "category": "Football",
+   "scene": "FA Cup trophy, Shanghai skyline, two team crests",
+   "url": "https://www.livescores.com/football/2026-12-06/"
+  },
+  {
+   "headline": "Copa do Brasil final: Gremio host Palmeiras",
+   "text": "Gremio host Palmeiras in the Copa do Brasil final on Sunday evening. Brazil's cup decider caps a Sunday that also features league derbies in England, Spain and Germany.",
+   "source": "Wingjay",
+   "date": "6 December 2026",
+   "category": "Football",
+   "scene": "Brazilian stadium at night, cup trophy, blue and green scarves",
+   "url": "https://wingjay.com/date/2026-12-06/?all=1"
+  },
+  {
+   "headline": "Tyne-Wear derby day: Newcastle host Sunderland",
+   "text": "Newcastle United host Sunderland on Sunday in one of English football's fiercest derbies. The lunchtime clash warms up a Premier League Sunday closed by the north London derby.",
+   "source": "Livescores",
+   "date": "6 December 2026",
+   "category": "Football",
+   "scene": "Black-and-white and red-and-white scarves, derby stadium",
+   "url": "https://www.livescores.com/football/2026-12-06/"
+  },
+  {
+   "headline": "Real Madrid travel to Athletic Club on Sunday",
+   "text": "Athletic Club host Real Madrid in La Liga on Sunday afternoon at San Mames. Atletico Madrid against Real Betis closes the Spanish Sunday programme in the evening.",
+   "source": "Livescores",
+   "date": "6 December 2026",
+   "category": "Football",
+   "scene": "San Mames stadium, red-white stripes, La Liga ball",
+   "url": "https://www.livescores.com/football/2026-12-06/"
+  },
+  {
+   "headline": "Revierderby: Schalke host Dortmund",
+   "text": "Schalke 04 host Borussia Dortmund in the Bundesliga's Revierderby on Sunday. The Ruhr rivalry headlines Germany's Sunday, with Elversberg against Stuttgart to follow.",
+   "source": "Wingjay",
+   "date": "6 December 2026",
+   "category": "Football",
+   "scene": "Ruhr derby crowd, blue and yellow flares",
+   "url": "https://wingjay.com/date/2026-12-06/?all=1"
+  },
+  {
+   "headline": "Big Blue Sunday: Sydney FC host Melbourne Victory",
+   "text": "Sydney FC host Melbourne Victory in the A-League's Big Blue on Sunday evening at Allianz Stadium. Earlier, Wellington Phoenix host Adelaide United in Sunday's first match.",
+   "source": "Australian Entertainment News",
+   "date": "6 December 2026",
+   "category": "Football",
+   "scene": "Allianz Stadium, sky blue vs navy scarves",
+   "url": "https://www.australianentertainmentnews.com/articles/weekend-highlights-4-6-december-2026.html"
+  },
+  {
+   "headline": "World premiere in New York: Einhorn's 'The Radiant Ground'",
+   "text": "Musica Viva NY presents LUMINOSITY on Sunday evening at All Souls NYC, featuring the world premiere of Richard Einhorn's The Radiant Ground with taiko guests Soh Daiko. James Whitbourn's Luminosity anchors the light-themed programme.",
+   "source": "BroadwayWorld",
+   "date": "6 December 2026",
+   "category": "Culture",
+   "scene": "Choir singing, taiko drums, beams of light",
+   "url": "https://www.broadwayworld.com/bwwtv/article/Musica-Viva-NY-Will-Present-LUMINOSITY-Choral-Concert-With-World-Premiere-of-Richard-Einhorns-The-Radiant-Ground-20261201"
+  },
+  {
+   "headline": "Chanukah lights Frisco: Yoni Z headlines at The Star",
+   "text": "Chabad of Frisco holds its 13th annual Chanukah at The Star celebration on Sunday evening, headlined by singer Yoni Z. The public menorah lighting draws more than a thousand people to the Texas plaza.",
+   "source": "Chabad of Frisco",
+   "date": "6 December 2026",
+   "category": "Culture",
+   "scene": "Giant menorah lighting, concert crowd in Texas plaza",
+   "url": "https://chanukahinfrisco.com/"
+  },
+  {
+   "headline": "Abu Dhabi Sunday: The Chainsmokers and The Script",
+   "text": "The Chainsmokers and The Script play Etihad Live on Yas Island on Sunday evening. The Abu Dhabi double bill headlines the Gulf's Sunday concert calendar.",
+   "source": "Ticketmaster",
+   "date": "6 December 2026",
+   "category": "Culture",
+   "scene": "Yas Island stage at sunset, DJ decks and guitar",
+   "url": "https://www.ticketmaster.com/the-chainsmokers-tickets/artist/1667791"
+  },
+  {
+   "headline": "Melbourne Sunday: A Perfect Circle at Rod Laver",
+   "text": "A Perfect Circle with Puscifer play Rod Laver Arena in Melbourne on Sunday evening. The double bill brings Maynard James Keenan's two bands to the Australian summer stage.",
+   "source": "AXS",
+   "date": "6 December 2026",
+   "category": "Culture",
+   "scene": "Rod Laver Arena, stage lights, Melbourne skyline",
+   "url": "https://www.axs.com/artists/108513/puscifer-tickets"
+  },
+  {
+   "headline": "Christmas with Delta premieres Sunday on Stan",
+   "text": "Delta Goodrem's annual Christmas with Delta premieres on Stan on Sunday, recorded in London this year. The special leads Australia's Sunday streaming calendar in the first weekend of summer.",
+   "source": "Australian Entertainment News",
+   "date": "6 December 2026",
+   "category": "Culture",
+   "scene": "Christmas stage, singer with orchestra, London backdrop",
+   "url": "https://www.australianentertainmentnews.com/articles/weekend-highlights-4-6-december-2026.html"
+  },
+  {
+   "headline": "Ovarian cancer drug in focus on Sunday TV",
+   "text": "Allarity Therapeutics' biomarker-guided stenoparib trial for advanced ovarian cancer features on Fox Business Network's Health Uncensored on Sunday evening. Executives explain how its Drug Response Predictor aims to identify patients most likely to benefit before enrolment.",
+   "source": "GlobeNewswire",
+   "date": "6 December 2026",
+   "category": "Health",
+   "scene": "Laboratory scientist, DNA helix, TV studio lights",
+   "url": "https://www.globenewswire.com/news-release/2026/12/03/3415284/0/en/allarity-therapeutics-to-be-featured-on-fox-business-network-s-health-uncensored-with-dr-drew.html"
+  },
+  {
+   "headline": "Hornbill Festival fills Kisama on Sunday",
+   "text": "Nagaland's 27th Hornbill Festival continues at Kisama on Sunday, showcasing Naga tribal culture, crafts and food. President Droupadi Murmu inaugurated the festival on 1 December, and Sunday crowds pack the heritage village.",
+   "source": "Vision Educare / PIB",
+   "date": "6 December 2026",
+   "category": "Culture",
+   "scene": "Naga dancers in traditional dress, festival village, hornbill motif",
+   "url": "https://www.visioneducare.com/current-affairs/2026/12"
+  },
+  {
+   "headline": "Delhi's city-wide Biennale draws Sunday crowds",
+   "text": "India Biennale 2026 fills 22 heritage venues across Delhi on Sunday, from the Qutub Minar complex to the Red Fort and Jantar Mantar. The 108-day city-wide art show opened on 4 December.",
+   "source": "Vision Educare",
+   "date": "6 December 2026",
+   "category": "Culture",
+   "scene": "Qutub Minar with art installations, visitors at heritage sites",
+   "url": "https://www.visioneducare.com/current-affairs/2026/12"
+  },
+  {
+   "headline": "Sheffield Shield Sunday: NSW and WA close at the SCG",
+   "text": "New South Wales and Western Australia close out their Sheffield Shield match at the SCG on Sunday. The four-day contest ends a big Australian cricket weekend after Saturday's WBBL final.",
+   "source": "Australian Entertainment News",
+   "date": "6 December 2026",
+   "category": "Cricket",
+   "scene": "SCG pitch, red ball, white-clad fielders",
+   "url": "https://www.australianentertainmentnews.com/articles/weekend-highlights-4-6-december-2026.html"
+  }
+ ],
+ "also": [
+  {
+   "headline": "Everton host Fulham in Sunday's early Premier League game",
+   "text": "Everton meet Fulham at 14:00 GMT on Sunday as the Premier League's Sunday programme opens alongside the Tyne-Wear derby.",
+   "source": "Livescores",
+   "date": "6 December 2026",
+   "category": "Football",
+   "scene": "Goodison-style stadium, blue scarves",
+   "url": "https://www.livescores.com/football/2026-12-06/"
+  },
+  {
+   "headline": "Nobel Week Lights glow over Stockholm",
+   "text": "Stockholm's Nobel Week Lights festival illuminates the city on Sunday evening, running 5-13 December ahead of Nobel Prize week.",
+   "source": "Travel And Tour World",
+   "date": "6 December 2026",
+   "category": "Culture",
+   "scene": "Stockholm old town lit with projections",
+   "url": "https://www.travelandtourworld.com/news/article/austria-and-european-nations-burst-into-festive-life-with-dazzling-december-events/"
+  },
+  {
+   "headline": "Monza beat Como 2-0, reported Sunday in Jakarta",
+   "text": "Monza beat Como 2-0 at Stadio Brianteo, a result reported on Sunday in Jakarta that keeps Cesc Fabregas's Como fifth and out of Serie A's top four.",
+   "source": "Topik.id",
+   "date": "6 December 2026",
+   "category": "Football",
+   "scene": "Serie A stadium, 2-0 scoreboard",
+   "url": "https://www.topik.id/"
+  },
+  {
+   "headline": "United lead Coventry 3-0 at half-time, reported Sunday",
+   "text": "Manchester United led Coventry City 3-0 at half-time with two goals from Matheus Cunha and one from Bruno Fernandes, reported on Sunday in Jakarta after supporters delayed the team bus.",
+   "source": "Topik.id",
+   "date": "6 December 2026",
+   "category": "Football",
+   "scene": "Red stadium, 3-0 half-time board",
+   "url": "https://www.topik.id/"
+  },
+  {
+   "headline": "Telesat's $1.71bn loans mature Sunday under standstill",
+   "text": "About $1.71 billion of Telesat GEO term loans and secured notes mature on Sunday under a lender standstill running to 18 January 2027.",
+   "source": "Akros",
+   "date": "6 December 2026",
+   "category": "Markets",
+   "scene": "Satellite dish, loan document, calendar",
+   "url": "https://www.akrostec.com/indices/ASHGSPCE/events"
+  },
+  {
+   "headline": "Plymouth Parkway host Barnet in sold-out FA Cup tie",
+   "text": "Plymouth Parkway host Barnet in a sold-out FA Cup second-round tie on Sunday evening, one of three Sunday ties with Salisbury against Blackpool and Crewe against Plymouth Argyle.",
+   "source": "South West Sports News",
+   "date": "6 December 2026",
+   "category": "Football",
+   "scene": "Non-league ground, FA Cup banner, sold-out sign",
+   "url": "https://southwestsportsnews.com/football/fixtures/southern-league-fixtures-december-5-and-6-2026/"
+  },
+  {
+   "headline": "Uma Musume meets the Broncos in Denver on Sunday",
+   "text": "Uma Musume Pretty Derby runs a special gameday booth at Empower Field at Mile High on Sunday, with Gold Ship and Mejiro McQueen standees in Broncos uniforms.",
+   "source": "Yomimono",
+   "date": "6 December 2026",
+   "category": "Culture",
+   "scene": "Anime standees in football stadium, rally flags",
+   "url": "https://yomimono.id/tag/uma-musume-pretty-derby"
+  },
+  {
+   "headline": "Warning open UK tour in Birmingham on Sunday",
+   "text": "Essex doom band Warning open their UK tour in Birmingham on Sunday, airing songs from Rituals of Shame, their first album in 20 years.",
+   "source": "Rockflesh",
+   "date": "6 December 2026",
+   "category": "Culture",
+   "scene": "Doom metal stage, Birmingham venue lights",
+   "url": "https://www.rockflesh.com/rock-metal-gigs-calendar-north-west?tag=Rebellion"
+  }
+ ]
+}

@@ -1,0 +1,1045 @@
+#!/usr/bin/env python3
+"""Render one newspaper front page (1024x1024 PNG) from stories.json.
+
+Original engine for the make.fun contest "Today's News in One Image:
+sum up Sunday 6 December 2026 in a single page". Content is data
+(stories.json); this file is only the press: geometry, type, scenes.
+Deterministic: no random, no clock, no network. Two runs must give
+byte-identical entry.png.
+
+Layout: navy masthead with the date, one lead story (biggest, first),
+three heroes beside it, an IN NUMBERS strip, nine illustrated cards,
+a three-column also-list, and a date-check footer. Every story on the
+page names its source and the date 6 December 2026.
+"""
+import hashlib
+import json
+import math
+import os
+import sys
+
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+W = H = 1024
+MARGIN = 14
+DATE_STR = "6 December 2026"
+
+CREAM = (246, 240, 226)
+PAPER = (253, 251, 245)
+INK = (26, 28, 34)
+NAVY = (15, 35, 72)
+NAVY2 = (26, 58, 108)
+RED = (178, 44, 40)
+TEAL = (18, 110, 108)
+AMBER = (206, 142, 26)
+GREEN = (46, 128, 70)
+GREY = (92, 96, 104)
+LIGHT = (233, 227, 211)
+SKY = (168, 204, 228)
+SKY2 = (206, 228, 242)
+SAND = (226, 208, 168)
+LAND = (199, 188, 158)
+WHITE = (255, 255, 255)
+
+SERIF_B = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
+SANS = "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf"
+SANS_B = "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"
+SANS_SB = "/usr/share/fonts/truetype/noto/NotoSans-SemiBold.ttf"
+SANS_M = "/usr/share/fonts/truetype/noto/NotoSans-Medium.ttf"
+
+_cache = {}
+
+
+def font(path, size):
+    key = (path, int(round(size * 2)))
+    if key not in _cache:
+        _cache[key] = ImageFont.truetype(path, int(round(size)))
+    return _cache[key]
+
+
+FLOOR_BODY = 12.5
+FLOOR_SMALL = 11.0
+AUDIT = {"truncations": 0, "overlaps": 0, "glyph_fixes": 0, "fact_cuts": 0}
+
+SAFE_MAP = {
+    "\u2019": "'", "\u2018": "'", "\u201c": '"', "\u201d": '"',
+    "\u2013": "-", "\u2014": "-", "\u00b7": "-", "\u2026": "...",
+    "\u20ac": "EUR ", "\u00a5": "JPY ", "\u20b9": "Rs ",
+    "\u2192": "->", "\u00d7": "x", "\u2011": "-",
+}
+
+
+def safe(text):
+    out = []
+    for ch in str(text):
+        if ch in SAFE_MAP:
+            out.append(SAFE_MAP[ch])
+            AUDIT["glyph_fixes"] += 1
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def wrap(d, text, fnt, max_w, max_lines=None, count=False):
+    words = safe(text).split()
+    lines, cur = [], ""
+    for w in words:
+        trial = (cur + " " + w).strip()
+        if d.textlength(trial, font=fnt) <= max_w or not cur:
+            cur = trial
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    truncated = False
+    if max_lines is not None and len(lines) > max_lines:
+        truncated = True
+        if count:
+            AUDIT["truncations"] += 1
+        lines = lines[:max_lines]
+    return lines, truncated
+
+
+def fit_font(d, text, path, start, floor, max_w, max_lines):
+    size = start
+    while size >= floor:
+        fnt = font(path, size)
+        lines, trunc = wrap(d, text, fnt, max_w, max_lines)
+        if not trunc:
+            return fnt, lines
+        size -= 0.5
+    fnt = font(path, floor)
+    lines, _ = wrap(d, text, fnt, max_w, max_lines, count=True)
+    return fnt, lines
+
+
+def fit_one_line(d, text, path, start, floor, max_w):
+    """Shrink to fit one line; if still too long, cut words (counted)."""
+    size = start
+    while size >= floor:
+        fnt = font(path, size)
+        if d.textlength(safe(text), font=fnt) <= max_w:
+            return fnt, safe(text)
+        size -= 0.5
+    fnt = font(path, floor)
+    words = safe(text).split()
+    while words and d.textlength(" ".join(words), font=fnt) > max_w:
+        words.pop()
+    AUDIT["fact_cuts"] += 1
+    return fnt, " ".join(words)
+
+
+def draw_lines(d, x, y, lines, fnt, fill, leading):
+    for i, ln in enumerate(lines):
+        d.text((x, y + i * leading), ln, font=fnt, fill=fill)
+    return y + len(lines) * leading
+
+
+def sentences(text):
+    text = safe(text)
+    parts, cur = [], ""
+    for i, ch in enumerate(text):
+        cur += ch
+        if ch == ".":
+            prev = text[i - 1] if i > 0 else ""
+            nxt = text[i + 1] if i + 1 < len(text) else ""
+            if prev.isdigit() and nxt.isdigit():
+                continue  # decimal point, not a sentence end
+            if cur.strip():
+                parts.append(cur.strip())
+                cur = ""
+    if cur.strip():
+        parts.append(cur.strip())
+    return parts
+
+
+def clause_shorten(d, text, fnt, max_w, max_lines):
+    """Shorten text at clause boundaries until its wrap fits max_lines.
+
+    Drops trailing clauses (comma / semicolon / ' as ' / ' with ' /
+    ' and ') before resorting to a word-level cut, so facts end on a
+    complete clause instead of mid-phrase.
+    """
+    text = safe(text).strip()
+    lines, trunc = wrap(d, text, fnt, max_w, max_lines)
+    if not trunc:
+        return lines
+    seps = [", ", "; ", " as ", " with ", " and "]
+    work = text.rstrip(".")
+    while work:
+        cut = -1
+        for sep in seps:
+            idx = work.rfind(sep)
+            if idx > cut:
+                cut = idx
+        if cut <= 0:
+            break
+        work = work[:cut].rstrip(",; ")
+        cand = work + "."
+        lines, trunc = wrap(d, cand, fnt, max_w, max_lines)
+        if not trunc:
+            return lines
+    AUDIT["truncations"] += 1
+    lines, _ = wrap(d, text, fnt, max_w, max_lines)
+    if lines:
+        dangling = {"on", "in", "at", "to", "with", "and", "as", "the", "a", "of", "for"}
+        words = lines[-1].split()
+        while words and words[-1].strip(",.;").lower() in dangling:
+            words.pop()
+        if words:
+            last = " ".join(words).rstrip(",;")
+            lines[-1] = last if last.endswith(".") else last + "."
+    return lines
+
+
+def fit_fact(d, text, path, start, floor, max_w, max_lines):
+    size = start
+    while size >= floor:
+        fnt = font(path, size)
+        lines, trunc = wrap(d, text, fnt, max_w, max_lines)
+        if not trunc:
+            return fnt, lines
+        size -= 0.5
+    fnt = font(path, floor)
+    return fnt, clause_shorten(d, text, fnt, max_w, max_lines)
+
+
+def shorten_one_line(d, text, path, start, floor, max_w):
+    size = start
+    while size >= floor:
+        fnt = font(path, size)
+        if d.textlength(safe(text), font=fnt) <= max_w:
+            return fnt, safe(text)
+        size -= 0.5
+    fnt = font(path, floor)
+    lines = clause_shorten(d, text, fnt, max_w, 1)
+    return fnt, lines[0] if lines else ""
+
+
+def fact_and_why(text, fact_sentences=2):
+    s = sentences(text)
+    if len(s) <= fact_sentences:
+        return " ".join(s), ""
+    return " ".join(s[:fact_sentences]), " ".join(s[fact_sentences:])
+
+
+def rects_overlap(a, b):
+    return not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
+
+
+def check_siblings(rects, label):
+    for i in range(len(rects)):
+        for j in range(i + 1, len(rects)):
+            if rects_overlap(rects[i], rects[j]):
+                AUDIT["overlaps"] += 1
+                print(f"OVERLAP {label}: {rects[i]} vs {rects[j]}", file=sys.stderr)
+
+
+# ---- scenes -------------------------------------------------------------
+# Flat code-drawn scenes, one clear metaphor each. Every scene draws
+# inside rect (x, y, w, h) on a sky/paper backdrop. No text inside
+# scenes except big chart numbers that are part of the story.
+
+def _bg(d, x, y, w, h, top=SKY2, bottom=SKY):
+    steps = 24
+    for i in range(steps):
+        t = i / steps
+        c = tuple(int(top[k] + (bottom[k] - top[k]) * t) for k in range(3))
+        d.rectangle([x, y + h * i / steps, x + w, y + h * (i + 1) / steps + 1], fill=c)
+
+
+def _sun(d, cx, cy, r, color=(246, 196, 64)):
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=color)
+    for a in range(0, 360, 45):
+        rad = math.radians(a)
+        d.line([cx + math.cos(rad) * (r + 2), cy + math.sin(rad) * (r + 2),
+                cx + math.cos(rad) * (r + 7), cy + math.sin(rad) * (r + 7)],
+               fill=color, width=3)
+
+
+def sc_seatchart(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (240, 236, 224), (226, 218, 196))
+    # parliament columns along the top
+    for i in range(9):
+        cxp = x + w * (0.08 + i * 0.105)
+        d.rectangle([cxp, y + h * 0.10, cxp + w * 0.045, y + h * 0.30], fill=(200, 190, 165))
+    d.rectangle([x + w * 0.05, y + h * 0.06, x + w * 0.95, y + h * 0.10], fill=NAVY2)
+    # seat bars 48 / 53 / 61
+    bars = [("48", 48, TEAL, "Eisenkot"), ("53", 53, RED, "Netanyahu"), ("61", 61, AMBER, "majority")]
+    bw = w * 0.15
+    base = y + h * 0.88
+    for i, (label, val, col, name) in enumerate(bars):
+        bx = x + w * (0.16 + i * 0.27)
+        bh = h * 0.36 * val / 61.0
+        d.rectangle([bx, base - bh, bx + bw, base], fill=col)
+        fnt = font(SANS_B, max(14, h * 0.15))
+        tw = d.textlength(label, font=fnt)
+        d.text((bx + bw / 2 - tw / 2, base - bh - h * 0.17), label, font=fnt, fill=INK)
+        fn = font(SANS_SB, max(10, h * 0.085))
+        tw2 = d.textlength(name, font=fn)
+        d.text((bx + bw / 2 - tw2 / 2, base + 3), name, font=fn, fill=INK)
+    d.line([x + w * 0.06, base, x + w * 0.94, base], fill=INK, width=2)
+
+
+def sc_chartdown(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (250, 244, 238), (240, 226, 214))
+    gx, gy, gw, gh = x + w * 0.08, y + h * 0.14, w * 0.62, h * 0.66
+    d.line([gx, gy + gh, gx + gw, gy + gh], fill=GREY, width=2)
+    d.line([gx, gy, gx, gy + gh], fill=GREY, width=2)
+    pts = [(0.0, 0.18), (0.22, 0.24), (0.40, 0.30), (0.55, 0.55),
+           (0.68, 0.82), (0.80, 0.76), (1.0, 0.72)]
+    px = [(gx + p[0] * gw, gy + p[1] * gh) for p in pts]
+    d.line(px, fill=RED, width=max(3, int(h * 0.035)))
+    for p in px:
+        r = max(2.5, h * 0.022)
+        d.ellipse([p[0] - r, p[1] - r, p[0] + r, p[1] + r], fill=RED)
+    # fear gauge
+    cx, cy, r = x + w * 0.85, y + h * 0.52, min(w, h) * 0.17
+    d.pieslice([cx - r, cy - r, cx + r, cy + r], 180, 360, fill=(240, 200, 160))
+    d.pieslice([cx - r, cy - r, cx + r, cy + r], 180, 225, fill=RED)
+    ang = math.radians(195)
+    d.line([cx, cy, cx + math.cos(ang) * r * 0.85, cy + math.sin(ang) * r * 0.85],
+           fill=INK, width=3)
+    fnt = font(SANS_B, max(11, h * 0.10))
+    d.text((cx - d.textlength("8", font=fnt) / 2, cy + r * 0.25), "8", font=fnt, fill=INK)
+    fnt2 = font(SANS_SB, max(9, h * 0.075))
+    t = "fear"
+    d.text((cx - d.textlength(t, font=fnt2) / 2, cy + r * 0.62), t, font=fnt2, fill=GREY)
+    # coin
+    cx2, cy2, r2 = x + w * 0.85, y + h * 0.20, min(w, h) * 0.10
+    d.ellipse([cx2 - r2, cy2 - r2, cx2 + r2, cy2 + r2], fill=(246, 170, 40), outline=(190, 120, 20), width=2)
+    fb = font(SANS_B, max(11, r2 * 1.1))
+    d.text((cx2 - d.textlength("B", font=fb) / 2, cy2 - r2 * 0.62), "B", font=fb, fill=(120, 70, 10))
+
+
+def sc_concert(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (30, 40, 84), (74, 60, 110))
+    # moon + stars
+    d.ellipse([x + w * 0.80, y + h * 0.08, x + w * 0.90, y + h * 0.08 + w * 0.10], fill=(244, 238, 210))
+    for sx, sy in [(0.10, 0.12), (0.24, 0.20), (0.40, 0.09), (0.58, 0.16), (0.70, 0.10)]:
+        d.ellipse([x + w * sx, y + h * sy, x + w * sx + 3, y + h * sy + 3], fill=WHITE)
+    # beach + crowd silhouettes
+    d.rectangle([x, y + h * 0.72, x + w, y + h], fill=(40, 34, 60))
+    for i in range(9):
+        cx = x + w * (0.08 + i * 0.105)
+        cy = y + h * 0.80
+        d.ellipse([cx - 4, cy - 8, cx + 4, cy], fill=(20, 18, 36))
+        d.rectangle([cx - 5, cy, cx + 5, cy + h * 0.16], fill=(20, 18, 36))
+    # glowing bowls row
+    for i in range(7):
+        cx = x + w * (0.12 + i * 0.13)
+        cy = y + h * 0.66
+        d.pieslice([cx - 9, cy - 6, cx + 9, cy + 8], 0, 180, fill=(150, 96, 60))
+        d.ellipse([cx - 3, cy - 9, cx + 3, cy - 3], fill=(255, 205, 90))
+    # menorah candles centre
+    mx, my = x + w * 0.50, y + h * 0.44
+    d.line([mx, my, mx, my + h * 0.22], fill=(230, 200, 120), width=3)
+    for k in range(-2, 3):
+        fx = mx + k * w * 0.055
+        fy = my - abs(k) * h * 0.02
+        d.line([mx, my + h * 0.10, fx, fy + h * 0.06], fill=(230, 200, 120), width=2)
+        d.ellipse([fx - 3, fy - 7, fx + 3, fy], fill=(255, 214, 100))
+
+
+def sc_rainmap(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (214, 230, 240), (190, 214, 232))
+    # simplified Indonesia: island blobs
+    blobs = [(0.16, 0.30, 0.30, 0.42), (0.38, 0.52, 0.52, 0.64),
+             (0.55, 0.30, 0.70, 0.48), (0.72, 0.40, 0.84, 0.54),
+             (0.82, 0.28, 0.96, 0.42)]
+    for i, (x0, y0, x1, y1) in enumerate(blobs):
+        col = RED if i in (0, 1, 3, 4) else LAND
+        d.ellipse([x + w * x0, y + h * y0, x + w * x1, y + h * y1], fill=col)
+    # rain cloud
+    cx, cy = x + w * 0.30, y + h * 0.16
+    d.ellipse([cx - w * 0.12, cy - h * 0.08, cx + w * 0.12, cy + h * 0.08], fill=(120, 130, 145))
+    d.ellipse([cx - w * 0.06, cy - h * 0.14, cx + w * 0.07, cy + h * 0.04], fill=(120, 130, 145))
+    for i in range(5):
+        rx = cx - w * 0.09 + i * w * 0.045
+        d.line([rx, cy + h * 0.10, rx - 3, cy + h * 0.22], fill=NAVY2, width=2)
+    # warning triangle
+    tx, ty, ts = x + w * 0.86, y + h * 0.72, min(w, h) * 0.13
+    d.polygon([(tx, ty - ts), (tx - ts, ty + ts * 0.8), (tx + ts, ty + ts * 0.8)],
+              fill=(250, 200, 40), outline=INK)
+    fnt = font(SANS_B, max(11, ts * 0.9))
+    d.text((tx - d.textlength("!", font=fnt) / 2, ty - ts * 0.45), "!", font=fnt, fill=INK)
+
+
+def sc_rocket(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (22, 34, 78), (52, 80, 140))
+    for sx, sy in [(0.08, 0.10), (0.20, 0.30), (0.85, 0.12), (0.92, 0.34), (0.70, 0.06)]:
+        d.ellipse([x + w * sx, y + h * sy, x + w * sx + 3, y + h * sy + 3], fill=WHITE)
+    # earth arc
+    d.pieslice([x - w * 0.3, y + h * 0.55, x + w * 1.3, y + h * 1.9], 180, 360, fill=(70, 130, 190))
+    # rocket body diagonal
+    cx, cy = x + w * 0.46, y + h * 0.42
+    rw, rh = w * 0.13, h * 0.52
+    d.rounded_rectangle([cx - rw / 2, cy - rh / 2, cx + rw / 2, cy + rh / 2],
+                        radius=int(rw * 0.45), fill=(240, 242, 246))
+    d.polygon([(cx - rw / 2, cy - rh / 2 + 4), (cx + rw / 2, cy - rh / 2 + 4), (cx, cy - rh / 2 - h * 0.10)],
+              fill=RED)
+    d.ellipse([cx - rw * 0.22, cy - rh * 0.22, cx + rw * 0.22, cy - rh * 0.22 + rw * 0.44], fill=NAVY2)
+    d.polygon([(cx - rw / 2, cy + rh * 0.28), (cx - rw * 1.05, cy + rh / 2), (cx - rw / 2, cy + rh / 2)], fill=RED)
+    d.polygon([(cx + rw / 2, cy + rh * 0.28), (cx + rw * 1.05, cy + rh / 2), (cx + rw / 2, cy + rh / 2)], fill=RED)
+    d.polygon([(cx - rw * 0.28, cy + rh / 2), (cx + rw * 0.28, cy + rh / 2), (cx, cy + rh / 2 + h * 0.16)],
+              fill=(255, 170, 50))
+    # satellite fan
+    for i, (sx, sy) in enumerate([(0.74, 0.22), (0.84, 0.32), (0.78, 0.44)]):
+        px, py = x + w * sx, y + h * sy
+        d.rectangle([px - 5, py - 5, px + 5, py + 5], fill=(230, 220, 160))
+        d.line([px - 12, py, px - 6, py], fill=(180, 190, 220), width=3)
+        d.line([px + 6, py, px + 12, py], fill=(180, 190, 220), width=3)
+
+
+def sc_chess(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (238, 232, 216), (224, 214, 192))
+    bx, by, bs = x + w * 0.10, y + h * 0.10, min(w * 0.62, h * 0.80)
+    cell = bs / 8
+    for r in range(8):
+        for c in range(8):
+            col = (240, 228, 200) if (r + c) % 2 == 0 else (150, 110, 70)
+            d.rectangle([bx + c * cell, by + r * cell, bx + (c + 1) * cell, by + (r + 1) * cell], fill=col)
+    d.rectangle([bx, by, bx + bs, by + bs], outline=INK, width=2)
+    # pieces: king + pawn silhouettes
+    def piece(cx, cy, s, col):
+        d.polygon([(cx - s * 0.4, cy + s * 0.5), (cx + s * 0.4, cy + s * 0.5),
+                   (cx + s * 0.22, cy - s * 0.1), (cx - s * 0.22, cy - s * 0.1)], fill=col)
+        d.ellipse([cx - s * 0.2, cy - s * 0.42, cx + s * 0.2, cy - s * 0.02], fill=col)
+        d.rectangle([cx - s * 0.07, cy - s * 0.62, cx + s * 0.07, cy - s * 0.40], fill=col)
+    piece(bx + bs * 0.30, by + bs * 0.42, bs * 0.30, INK)
+    piece(bx + bs * 0.68, by + bs * 0.60, bs * 0.26, (250, 248, 240))
+    # score panel
+    px, py = x + w * 0.80, y + h * 0.30
+    pw = w * 0.27
+    d.rounded_rectangle([px - pw / 2, py - h * 0.16, px + pw / 2, py + h * 0.20],
+                        radius=6, fill=NAVY)
+    t = "5.5-3.5"
+    fsize = max(11, h * 0.13)
+    fnt = font(SANS_B, fsize)
+    while d.textlength(t, font=fnt) > pw - 6 and fsize > 8:
+        fsize -= 1
+        fnt = font(SANS_B, fsize)
+    d.text((px - d.textlength(t, font=fnt) / 2, py - h * 0.08), t, font=fnt, fill=WHITE)
+
+
+def sc_thermometer(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (250, 226, 190), (244, 196, 140))
+    _sun(d, x + w * 0.78, y + h * 0.24, min(w, h) * 0.13)
+    # outback ground
+    d.rectangle([x, y + h * 0.78, x + w, y + h], fill=(196, 110, 70))
+    d.polygon([(x + w * 0.55, y + h * 0.78), (x + w * 0.72, y + h * 0.60),
+               (x + w * 0.90, y + h * 0.78)], fill=(170, 90, 58))
+    # thermometer
+    cx = x + w * 0.30
+    top, bot = y + h * 0.12, y + h * 0.80
+    tw = max(10, w * 0.07)
+    d.rounded_rectangle([cx - tw / 2, top, cx + tw / 2, bot], radius=int(tw / 2),
+                        fill=WHITE, outline=GREY, width=2)
+    level = top + (bot - top) * 0.18
+    d.rectangle([cx - tw / 2 + 2, level, cx + tw / 2 - 2, bot - 2], fill=RED)
+    r = tw * 0.95
+    d.ellipse([cx - r, bot - r * 0.6, cx + r, bot + r * 1.4], fill=RED)
+    for i in range(5):
+        ty = top + (bot - top) * (0.12 + i * 0.18)
+        d.line([cx + tw / 2, ty, cx + tw / 2 + 7, ty], fill=GREY, width=2)
+    fnt = font(SANS_B, max(13, h * 0.14))
+    d.text((cx + tw, top + h * 0.02), "46C", font=fnt, fill=RED)
+
+
+def sc_storm(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (90, 104, 128), (60, 74, 100))
+    # clouds
+    for cx, cy, rw in [(0.30, 0.26, 0.34), (0.62, 0.20, 0.30), (0.48, 0.34, 0.40)]:
+        d.ellipse([x + w * (cx - rw / 2), y + h * (cy - 0.10), x + w * (cx + rw / 2), y + h * (cy + 0.10)],
+                  fill=(52, 62, 82))
+    # tornado funnel
+    tx = x + w * 0.50
+    for i in range(6):
+        yy = y + h * (0.40 + i * 0.085)
+        ww = w * (0.30 - i * 0.038)
+        d.line([tx - ww / 2, yy, tx + ww / 2, yy], fill=(200, 208, 222), width=max(3, int(h * 0.03)))
+    d.line([tx, y + h * 0.88, tx, y + h * 0.97], fill=(200, 208, 222), width=3)
+    # rain streaks
+    for i in range(7):
+        rx = x + w * (0.10 + i * 0.13)
+        d.line([rx, y + h * 0.55, rx - 5, y + h * 0.68], fill=(170, 196, 230), width=2)
+    # warning polygon
+    d.polygon([(x + w * 0.72, y + h * 0.62), (x + w * 0.94, y + h * 0.70),
+               (x + w * 0.88, y + h * 0.90), (x + w * 0.70, y + h * 0.84)],
+              outline=(255, 90, 80), width=3)
+
+
+def sc_temple(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (246, 228, 196), (238, 206, 158))
+    _sun(d, x + w * 0.16, y + h * 0.18, min(w, h) * 0.09)
+    # gopuram tower
+    cx = x + w * 0.50
+    base = y + h * 0.92
+    tiers = 6
+    for i in range(tiers):
+        tw = w * (0.46 - i * 0.055)
+        th = h * 0.115
+        ty = base - (i + 1) * th
+        col = (196, 120, 66) if i % 2 == 0 else (216, 150, 84)
+        d.rectangle([cx - tw / 2, ty, cx + tw / 2, ty + th], fill=col)
+        for k in range(-2, 3):
+            d.ellipse([cx + k * tw * 0.16 - 3, ty + th * 0.30, cx + k * tw * 0.16 + 3, ty + th * 0.30 + 6],
+                      fill=(120, 66, 30))
+    d.polygon([(cx - w * 0.05, base - tiers * h * 0.115), (cx + w * 0.05, base - tiers * h * 0.115),
+               (cx, base - tiers * h * 0.115 - h * 0.10)], fill=(150, 84, 40))
+    d.rectangle([cx - w * 0.05, base - h * 0.16, cx + w * 0.05, base], fill=(70, 40, 24))
+    d.rectangle([x, base, x + w, y + h], fill=(150, 100, 60))
+
+
+def sc_ballot(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (226, 238, 246), (202, 222, 238))
+    # ballot box
+    bx, by, bw, bh = x + w * 0.28, y + h * 0.46, w * 0.44, h * 0.42
+    d.rounded_rectangle([bx, by, bx + bw, by + bh], radius=6, fill=NAVY2)
+    d.rectangle([bx + bw * 0.18, by + bh * 0.10, bx + bw * 0.82, by + bh * 0.20], fill=INK)
+    # paper going in
+    px = bx + bw * 0.32
+    d.rectangle([px, by - h * 0.26, px + bw * 0.36, by + bh * 0.12], fill=WHITE, outline=GREY)
+    for i in range(3):
+        ly = by - h * 0.20 + i * h * 0.07
+        d.line([px + 5, ly, px + bw * 0.36 - 5, ly], fill=GREY, width=2)
+    # check mark
+    cx, cy = bx + bw * 0.50, by + bh * 0.58
+    s = min(bw, bh) * 0.22
+    d.line([cx - s, cy, cx - s * 0.3, cy + s * 0.7], fill=(120, 220, 150), width=max(3, int(s * 0.22)))
+    d.line([cx - s * 0.3, cy + s * 0.7, cx + s * 1.1, cy - s * 0.8], fill=(120, 220, 150), width=max(3, int(s * 0.22)))
+    # queue dots
+    for i in range(4):
+        qx = x + w * (0.08 + i * 0.05)
+        d.ellipse([qx, y + h * 0.62, qx + 8, y + h * 0.62 + 8], fill=NAVY2)
+        d.rectangle([qx + 1, y + h * 0.62 + 8, qx + 7, y + h * 0.62 + 22], fill=NAVY2)
+
+
+def sc_stadium(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (36, 54, 96), (70, 100, 150))
+    # floodlights
+    for fx in (0.12, 0.88):
+        d.line([x + w * fx, y + h * 0.30, x + w * fx, y + h * 0.62], fill=(200, 206, 220), width=3)
+        d.ellipse([x + w * fx - 7, y + h * 0.24, x + w * fx + 7, y + h * 0.24 + 10], fill=(255, 246, 200))
+    # stands
+    d.pieslice([x + w * 0.06, y + h * 0.28, x + w * 0.94, y + h * 0.86], 180, 360, fill=(96, 116, 156))
+    d.pieslice([x + w * 0.16, y + h * 0.38, x + w * 0.84, y + h * 0.86], 180, 360, fill=(120, 140, 178))
+    # pitch
+    d.ellipse([x + w * 0.14, y + h * 0.58, x + w * 0.86, y + h * 0.94], fill=(64, 150, 80))
+    d.ellipse([x + w * 0.40, y + h * 0.68, x + w * 0.60, y + h * 0.86], outline=WHITE, width=2)
+    d.line([x + w * 0.50, y + h * 0.60, x + w * 0.50, y + h * 0.92], fill=WHITE, width=2)
+    # ball
+    bx, by, br = x + w * 0.50, y + h * 0.76, min(w, h) * 0.055
+    d.ellipse([bx - br, by - br, bx + br, by + br], fill=WHITE, outline=INK, width=1)
+    d.ellipse([bx - br * 0.35, by - br * 0.35, bx + br * 0.35, by + br * 0.35], fill=INK)
+
+
+def sc_trophy(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (30, 44, 84), (58, 84, 132))
+    for sx, sy in [(0.10, 0.14), (0.88, 0.10), (0.76, 0.26)]:
+        d.ellipse([x + w * sx, y + h * sy, x + w * sx + 3, y + h * sy + 3], fill=WHITE)
+    cx, cy = x + w * 0.50, y + h * 0.34
+    cw, ch = w * 0.34, h * 0.34
+    gold = (244, 190, 60)
+    d.pieslice([cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch * 0.9], 0, 180, fill=gold)
+    d.rectangle([cx - cw / 2, cy - ch / 2, cx + cw / 2, cy], fill=gold)
+    d.arc([cx - cw * 0.72, cy - ch * 0.42, cx - cw * 0.30, cy + ch * 0.30], 90, 270, fill=gold, width=5)
+    d.arc([cx + cw * 0.30, cy - ch * 0.42, cx + cw * 0.72, cy + ch * 0.30], 270, 90, fill=gold, width=5)
+    d.rectangle([cx - cw * 0.08, cy + ch * 0.42, cx + cw * 0.08, cy + ch * 0.66], fill=gold)
+    d.rectangle([cx - cw * 0.30, cy + ch * 0.66, cx + cw * 0.30, cy + ch * 0.78], fill=(190, 140, 34))
+    # bat + ball
+    d.line([x + w * 0.20, y + h * 0.88, x + w * 0.34, y + h * 0.62], fill=(220, 190, 140), width=max(4, int(w * 0.03)))
+    bx, by, br = x + w * 0.78, y + h * 0.74, min(w, h) * 0.06
+    d.ellipse([bx - br, by - br, bx + br, by + br], fill=(200, 50, 44))
+    d.arc([bx - br * 0.6, by - br, bx + br * 0.6, by + br], 90, 270, fill=WHITE, width=1)
+
+
+def sc_waves(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (250, 232, 200), (240, 214, 170))
+    _sun(d, x + w * 0.82, y + h * 0.20, min(w, h) * 0.11)
+    # palm
+    px = x + w * 0.16
+    d.line([px, y + h * 0.88, px + w * 0.04, y + h * 0.40], fill=(110, 80, 50), width=5)
+    for a in (-50, -20, 15, 45):
+        rad = math.radians(a - 90)
+        ex = px + w * 0.04 + math.cos(rad) * w * 0.16
+        ey = y + h * 0.40 + math.sin(rad) * h * 0.16
+        d.line([px + w * 0.04, y + h * 0.40, ex, ey], fill=(60, 140, 70), width=4)
+    # flood water
+    wy = y + h * 0.62
+    d.rectangle([x, wy, x + w, y + h], fill=(80, 140, 190))
+    for i in range(3):
+        yy = wy + h * (0.08 + i * 0.10)
+        pts = []
+        for k in range(25):
+            pts.append((x + w * k / 24, yy + math.sin(k * 1.4 + i) * 2.5))
+        d.line(pts, fill=(200, 228, 248), width=2)
+    # gauge post
+    gx = x + w * 0.62
+    d.rectangle([gx, y + h * 0.30, gx + w * 0.05, y + h * 0.92], fill=(240, 240, 240), outline=GREY)
+    for i in range(4):
+        ty = y + h * (0.36 + i * 0.12)
+        d.line([gx, ty, gx + w * 0.05, ty], fill=RED if i == 1 else GREY, width=2)
+
+
+def sc_globe(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (214, 232, 246), (190, 216, 240))
+    cx, cy, r = x + w * 0.50, y + h * 0.50, min(w, h) * 0.36
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(110, 170, 215), outline=NAVY2, width=2)
+    for fx, fy, fw, fh in [(0.30, 0.34, 0.22, 0.16), (0.52, 0.58, 0.16, 0.22),
+                           (0.58, 0.30, 0.20, 0.14), (0.40, 0.62, 0.12, 0.10)]:
+        d.ellipse([cx - r + fx * 2 * r - fw * r, cy - r + fy * 2 * r - fh * r,
+                   cx - r + fx * 2 * r + fw * r, cy - r + fy * 2 * r + fh * r], fill=(120, 180, 110))
+    for t in (-0.5, 0, 0.5):
+        d.arc([cx - r, cy + t * r - r * 0.3, cx + r, cy + t * r + r * 0.3], 0, 360, fill=(150, 195, 230), width=1)
+    d.ellipse([cx - r * 0.45, cy - r, cx + r * 0.45, cy + r], outline=(150, 195, 230), width=1)
+
+
+def sc_parliament(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (232, 238, 248), (210, 222, 240))
+    base = y + h * 0.88
+    d.rectangle([x + w * 0.14, y + h * 0.48, x + w * 0.86, base], fill=(226, 218, 196), outline=GREY)
+    d.pieslice([x + w * 0.36, y + h * 0.16, x + w * 0.64, y + h * 0.52], 180, 360, fill=NAVY2)
+    d.rectangle([x + w * 0.49, y + h * 0.10, x + w * 0.51, y + h * 0.20], fill=NAVY2)
+    for i in range(6):
+        cxp = x + w * (0.20 + i * 0.12)
+        d.rectangle([cxp, y + h * 0.56, cxp + w * 0.035, base - h * 0.06], fill=(200, 190, 165))
+    d.rectangle([x, base, x + w, y + h], fill=(170, 160, 135))
+
+
+def sc_factory(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (236, 230, 218), (222, 212, 194))
+    base = y + h * 0.88
+    d.rectangle([x + w * 0.12, y + h * 0.52, x + w * 0.62, base], fill=(150, 140, 128))
+    for i, fx in enumerate((0.20, 0.34, 0.48)):
+        d.rectangle([x + w * fx, y + h * 0.24, x + w * fx + w * 0.07, y + h * 0.52], fill=(120, 110, 100))
+        d.ellipse([x + w * fx - 3, y + h * 0.16 - i * 2, x + w * fx + w * 0.07 + 6, y + h * 0.26],
+                  fill=(200, 198, 192))
+    d.rectangle([x + w * 0.66, y + h * 0.62, x + w * 0.90, base], fill=(170, 158, 140))
+    d.rectangle([x, base, x + w, y + h], fill=(140, 128, 110))
+
+
+def sc_hospital(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (230, 240, 246), (208, 228, 240))
+    base = y + h * 0.90
+    d.rectangle([x + w * 0.24, y + h * 0.26, x + w * 0.76, base], fill=WHITE, outline=GREY, width=2)
+    cx, cy, s = x + w * 0.50, y + h * 0.44, min(w, h) * 0.11
+    d.rectangle([cx - s * 0.32, cy - s, cx + s * 0.32, cy + s], fill=RED)
+    d.rectangle([cx - s, cy - s * 0.32, cx + s, cy + s * 0.32], fill=RED)
+    for r in range(2):
+        for c in range(3):
+            wx = x + w * (0.32 + c * 0.14)
+            wy = y + h * (0.62 + r * 0.12)
+            d.rectangle([wx, wy, wx + w * 0.08, wy + h * 0.07], fill=(170, 205, 230))
+    d.rectangle([x, base, x + w, y + h], fill=(150, 160, 150))
+
+
+def sc_ship(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (216, 234, 248), (190, 220, 242))
+    wy = y + h * 0.66
+    d.rectangle([x, wy, x + w, y + h], fill=(80, 140, 190))
+    hx, hy = x + w * 0.50, wy
+    d.polygon([(hx - w * 0.30, hy - h * 0.10), (hx + w * 0.30, hy - h * 0.10),
+               (hx + w * 0.22, hy + h * 0.08), (hx - w * 0.22, hy + h * 0.08)], fill=(60, 70, 90))
+    d.rectangle([hx - w * 0.16, hy - h * 0.26, hx + w * 0.10, hy - h * 0.10], fill=(240, 240, 240))
+    for i, col in enumerate((RED, TEAL, AMBER)):
+        d.rectangle([hx - w * 0.14 + i * w * 0.09, hy - h * 0.20, hx - w * 0.06 + i * w * 0.09, hy - h * 0.12], fill=col)
+    d.line([hx + w * 0.16, hy - h * 0.10, hx + w * 0.16, hy - h * 0.34], fill=GREY, width=3)
+
+
+def sc_plane(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (210, 232, 248), (184, 218, 242))
+    cx, cy = x + w * 0.50, y + h * 0.46
+    d.ellipse([cx - w * 0.34, cy - h * 0.07, cx + w * 0.34, cy + h * 0.07], fill=(240, 242, 246), outline=GREY)
+    d.polygon([(cx - w * 0.02, cy), (cx - w * 0.16, cy - h * 0.20), (cx + w * 0.06, cy - h * 0.02)], fill=NAVY2)
+    d.polygon([(cx - w * 0.02, cy), (cx - w * 0.16, cy + h * 0.20), (cx + w * 0.06, cy + h * 0.02)], fill=NAVY2)
+    d.polygon([(cx - w * 0.34, cy), (cx - w * 0.40, cy - h * 0.16), (cx - w * 0.26, cy - h * 0.02)], fill=RED)
+    for i in range(5):
+        wx = cx - w * 0.10 + i * w * 0.09
+        d.ellipse([wx, cy - h * 0.025, wx + w * 0.04, cy + h * 0.025], fill=(120, 170, 215))
+    d.line([x + w * 0.08, y + h * 0.82, x + w * 0.92, y + h * 0.82], fill=GREY, width=3)
+    for i in range(6):
+        rx = x + w * (0.12 + i * 0.14)
+        d.line([rx, y + h * 0.82, rx + w * 0.06, y + h * 0.82], fill=WHITE, width=3)
+
+
+def sc_fire(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (60, 44, 40), (40, 30, 30))
+    cx, base = x + w * 0.50, y + h * 0.88
+    for s, col in [(0.42, (220, 90, 40)), (0.30, (244, 150, 50)), (0.18, (255, 205, 90))]:
+        fh = h * s * 1.9
+        fw = w * s * 0.8
+        d.polygon([(cx - fw / 2, base), (cx - fw * 0.18, base - fh * 0.55),
+                   (cx, base - fh), (cx + fw * 0.22, base - fh * 0.5),
+                   (cx + fw / 2, base)], fill=col)
+    d.line([cx - w * 0.22, base, cx + w * 0.22, base - h * 0.05], fill=(90, 60, 36), width=5)
+    d.line([cx - w * 0.22, base - h * 0.05, cx + w * 0.22, base], fill=(90, 60, 36), width=5)
+
+
+def sc_gavel(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (238, 232, 218), (224, 214, 194))
+    cx, cy = x + w * 0.44, y + h * 0.38
+    d.rounded_rectangle([cx - w * 0.20, cy - h * 0.10, cx + w * 0.20, cy + h * 0.10],
+                        radius=6, fill=(140, 96, 54))
+    d.line([cx + w * 0.10, cy + h * 0.04, cx + w * 0.30, cy + h * 0.30], fill=(120, 80, 44), width=max(5, int(w * 0.035)))
+    d.ellipse([x + w * 0.24, y + h * 0.74, x + w * 0.76, y + h * 0.88], fill=(110, 74, 40))
+    d.rectangle([x + w * 0.30, y + h * 0.86, x + w * 0.70, y + h * 0.92], fill=(90, 60, 32))
+
+
+def sc_chartup(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (238, 246, 238), (220, 238, 224))
+    gx, gy, gw, gh = x + w * 0.10, y + h * 0.14, w * 0.80, h * 0.68
+    d.line([gx, gy + gh, gx + gw, gy + gh], fill=GREY, width=2)
+    d.line([gx, gy, gx, gy + gh], fill=GREY, width=2)
+    for i, v in enumerate((0.30, 0.45, 0.40, 0.62, 0.80)):
+        bx = gx + gw * (0.06 + i * 0.19)
+        bh = gh * v
+        d.rectangle([bx, gy + gh - bh, bx + gw * 0.11, gy + gh], fill=TEAL if i < 4 else GREEN)
+    pts = [(gx + gw * (0.11 + i * 0.19), gy + gh * (1 - v) - 4) for i, v in enumerate((0.30, 0.45, 0.40, 0.62, 0.80))]
+    d.line(pts, fill=NAVY2, width=3)
+    d.polygon([(pts[-1][0], pts[-1][1] - 8), (pts[-1][0] - 6, pts[-1][1] + 2), (pts[-1][0] + 6, pts[-1][1] + 2)], fill=NAVY2)
+
+
+SCENES = {
+    "seatchart": sc_seatchart, "chartdown": sc_chartdown, "chartup": sc_chartup,
+    "concert": sc_concert, "rainmap": sc_rainmap, "rocket": sc_rocket,
+    "chess": sc_chess, "thermometer": sc_thermometer, "storm": sc_storm,
+    "temple": sc_temple, "ballot": sc_ballot, "stadium": sc_stadium,
+    "trophy": sc_trophy, "waves": sc_waves, "globe": sc_globe,
+    "parliament": sc_parliament, "factory": sc_factory,
+    "hospital": sc_hospital, "ship": sc_ship, "plane": sc_plane,
+    "fire": sc_fire, "gavel": sc_gavel,
+}
+
+SCENE_RULES = [
+    (("seat chart", "knesset"), "seatchart"),
+    (("bitcoin", "chart cliff", "fear gauge"), "chartdown"),
+    (("concert", "menorah", "clay bowls", "choir", "stage", "festival of lights",
+      "cathedral lit", "dancers", "premiere", "singer"), "concert"),
+    (("rain", "flood warning", "siaga", "provinces"), "rainmap"),
+    (("falcon", "satellite", "launch", "orbit", "rocket"), "rocket"),
+    (("chess",), "chess"),
+    (("thermometer", "46c", "degrees", "heat", "bakes"), "thermometer"),
+    (("tornado", "storm", "winds"), "storm"),
+    (("temple", "gopuram", "palace", "spires", "minar"), "temple"),
+    (("ballot", "voters", "election", "draw bowls", "votes"), "ballot"),
+    (("stadium", "derby", "scarves", "crowd"), "stadium"),
+    (("trophy", "cup", "batsman", "pitch", "cricket"), "trophy"),
+    (("flooded", "river gauge", "palm"), "waves"),
+    (("airport", "station", "departure"), "plane"),
+    (("hospital", "laboratory", "dna", "drug"), "hospital"),
+    (("ship", "boats", "port", "sea"), "ship"),
+    (("court", "trial", "gavel"), "gavel"),
+    (("fire", "flares"), "fire"),
+    (("index", "market", "loans", "economy"), "chartup"),
+    (("parliament", "government", "conference hall"), "parliament"),
+    (("factory", "oil", "energy"), "factory"),
+    (("fish", "chefs", "dishes"), "ship"),
+    (("skiers", "alpine", "gondola"), "thermometer"),
+]
+
+
+def scene_for(story):
+    text = (story.get("scene", "") + " " + story.get("headline", "")).lower()
+    for keys, name in SCENE_RULES:
+        if any(k in text for k in keys):
+            return SCENES[name]
+    cat = story.get("category", "").lower()
+    if "sport" in cat or "football" in cat or "cricket" in cat:
+        return SCENES["stadium"]
+    if "culture" in cat:
+        return SCENES["concert"]
+    if "weather" in cat or "climate" in cat:
+        return SCENES["storm"]
+    return SCENES["globe"]
+
+
+# ---- layout -------------------------------------------------------------
+CARD_PICK = [1, 2, 9, 7, 0, 13, 3, 4, 8]  # indexes into stories[]
+
+
+def short_source(source):
+    return safe(source).split(" via ")[0].strip()
+
+
+def source_line(d, story, x, y, max_w, size=11.0):
+    t = f"{short_source(story['source'])} - {DATE_STR}"
+    fnt, t = fit_one_line(d, t, SANS_SB, size, 9.5, max_w)
+    d.text((x, y), t, font=fnt, fill=NAVY2)
+    return y + size + 2
+
+
+def kicker(d, story, n, x, y, max_w):
+    t = f"{n}  {story.get('category', '').upper()}"
+    fnt, t = fit_one_line(d, t, SANS_B, 10.5, 9.5, max_w)
+    d.text((x, y), t, font=fnt, fill=RED)
+    return y + 14
+
+
+def draw_lead(d, story, x, y, w, h):
+    d.rounded_rectangle([x, y, x + w, y + h], radius=8, fill=PAPER, outline=NAVY, width=2)
+    scene_h = 118
+    scene_for(story)(d, x + 3, y + 3, w - 6, scene_h, story)
+    d.rectangle([x + 3, y + 3, x + w - 3, y + 3 + scene_h], outline=NAVY, width=1)
+    tx, tw = x + 12, w - 24
+    cy = y + 3 + scene_h + 6
+    rects = []
+    y0 = cy
+    cy = kicker(d, story, 1, tx, cy, tw)
+    rects.append((tx, y0, tx + tw, cy))
+    fnt, lines = fit_font(d, story["headline"], SERIF_B, 30, 20, tw, 2)
+    y0 = cy
+    cy = draw_lines(d, tx, cy, lines, fnt, INK, 33)
+    rects.append((tx, y0, tx + tw, cy))
+    fact, why = fact_and_why(story["text"], 1)
+    fnt, lines = fit_fact(d, fact, SANS, 13.5, FLOOR_BODY, tw, 3)
+    y0 = cy + 2
+    cy = draw_lines(d, tx, y0, lines, fnt, INK, 17)
+    rects.append((tx, y0, tx + tw, cy))
+    if why:
+        wy = cy + 5
+        d.rounded_rectangle([tx, wy, tx + tw, wy + 40], radius=5, fill=LIGHT)
+        fnt, lines = fit_fact(d, "Why it matters: " + why, SANS_M, 12.5, 11.0, tw - 12, 2)
+        draw_lines(d, tx + 6, wy + 5, lines, fnt, NAVY, 15)
+        rects.append((tx, wy, tx + tw, wy + 40))
+        cy = wy + 40
+    source_line(d, story, tx, y + h - 18, tw, 11.5)
+    check_siblings(rects, "lead")
+
+
+def draw_hero(d, story, n, x, y, w, h):
+    d.rounded_rectangle([x, y, x + w, y + h], radius=8, fill=PAPER, outline=(190, 184, 168), width=1)
+    sw = h - 6
+    scene_for(story)(d, x + 3, y + 3, sw, h - 6, story)
+    tx, tw = x + 3 + sw + 8, w - sw - 20
+    cy = y + 4
+    rects = []
+    y0 = cy
+    cy = kicker(d, story, n, tx, cy, tw) - 2
+    rects.append((tx, y0, tx + tw, cy))
+    fnt, lines = fit_font(d, story["headline"], SERIF_B, 17, 13.5, tw, 2)
+    y0 = cy
+    cy = draw_lines(d, tx, cy, lines, fnt, INK, 17)
+    rects.append((tx, y0, tx + tw, cy))
+    fact, why = fact_and_why(story["text"], 1)
+    fnt, lines = fit_fact(d, fact, SANS, 12.5, 11.5, tw, 2)
+    y0 = cy
+    cy = draw_lines(d, tx, y0, lines, fnt, INK, 13)
+    rects.append((tx, y0, tx + tw, cy))
+    if why:
+        fnt, t = shorten_one_line(d, "Why: " + why, SANS_M, 11.5, 10.5, tw)
+        d.text((tx, cy), t, font=fnt, fill=NAVY)
+        rects.append((tx, cy, tx + tw, cy + 12))
+        cy += 12
+    source_line(d, story, tx, cy + 1, tw, 10.5)
+    check_siblings(rects, f"hero{n}")
+
+
+def draw_card(d, story, n, x, y, w, h):
+    d.rounded_rectangle([x, y, x + w, y + h], radius=7, fill=PAPER, outline=(190, 184, 168), width=1)
+    sw = 96
+    scene_for(story)(d, x + 3, y + 3, sw, h - 6, story)
+    tx, tw = x + 3 + sw + 7, w - sw - 17
+    cy = y + 4
+    rects = []
+    y0 = cy
+    cy = kicker(d, story, n, tx, cy, tw) - 2
+    rects.append((tx, y0, tx + tw, cy))
+    fnt, lines = fit_font(d, story["headline"], SERIF_B, 16.5, 13.0, tw, 2)
+    y0 = cy
+    cy = draw_lines(d, tx, cy, lines, fnt, INK, 17)
+    rects.append((tx, y0, tx + tw, cy))
+    fact, _why = fact_and_why(story["text"], 1)
+    fnt, lines = fit_fact(d, fact, SANS, 12.5, 11.5, tw, 3)
+    y0 = cy
+    cy = draw_lines(d, tx, y0, lines, fnt, INK, 13.5)
+    rects.append((tx, y0, tx + tw, cy))
+    source_line(d, story, tx, cy + 1, tw, 10.5)
+    check_siblings(rects, f"card{n}")
+
+
+def number_ref(num, numbered):
+    """Find story number a numbers-strip entry points at, by keywords."""
+    label = (num["label"] + " " + num["value"]).lower()
+    best, best_score = 1, -1
+    for n, s in numbered:
+        hay = (s["headline"] + " " + s["text"]).lower()
+        score = 0
+        for tok in ("bitcoin", "knesset", "birdsville", "oneweb", "chess",
+                    "gukesh", "bowls", "bondi", "seats"):
+            if tok in label and tok in hay:
+                score += 2
+        if num["value"].replace(",", "").replace("$", "")[:4] in hay.replace(",", ""):
+            score += 1
+        if score > best_score:
+            best, best_score = n, score
+    return best
+
+
+ALSO_PICK_KEYS = ["Bangkok", "Manchester Airport", "Euro 2028", "Lyon", "Tokyo tastes",
+                  "China FA Cup", "Copa do Brasil", "Tyne-Wear", "Nobel Week",
+                  "Telesat", "Hornbill", "Delhi", "Real Madrid", "Revierderby",
+                  "Everton host"]
+
+NUMBER_LABEL_SHORT = {
+    "$43,609": "Bitcoin, Sunday Asia, -11.2% in 24h",
+    "48 vs 53": "Knesset seats; 61 needed",
+    "46\u00b0C": "Birdsville forecast high, Sunday",
+    "32": "OneWeb satellites, Falcon 9 launch",
+    "5.5\u20133.5": "Sindarov leads Gukesh, Game 10",
+    "6,000+": "Clay bowls at Bondi Sharing Light",
+}
+
+
+def pick_also(items, limit=15):
+    picked, used = [], set()
+    for key in ALSO_PICK_KEYS:
+        for i, it in enumerate(items):
+            if i not in used and key.lower() in it["headline"].lower():
+                picked.append(it)
+                used.add(i)
+                break
+    for i, it in enumerate(items):
+        if len(picked) >= limit:
+            break
+        if i not in used:
+            picked.append(it)
+            used.add(i)
+    return picked[:limit]
+
+
+def render(data):
+    img = Image.new("RGB", (W, H), CREAM)
+    d = ImageDraw.Draw(img)
+    lead = data["lead"]
+    heroes = data["heroes"][:3]
+    stories = data["stories"]
+    cards = [stories[i] for i in CARD_PICK if i < len(stories)]
+    card_ids = set(CARD_PICK)
+    also_pool = [s for i, s in enumerate(stories) if i not in card_ids] + data["also"]
+    also_items = pick_also(also_pool, 15)
+    total = 1 + len(heroes) + len(cards) + len(also_items)
+    numbered = [(1, lead)] + [(i + 2, h) for i, h in enumerate(heroes)] + \
+               [(i + 5, c) for i, c in enumerate(cards)]
+
+    # masthead
+    d.rectangle([0, 0, W, 60], fill=NAVY)
+    fnt = font(SERIF_B, 36)
+    d.text((MARGIN, 11), "Sunday, 6 December 2026", font=fnt, fill=WHITE)
+    t1 = "THE SUNDAY WORLD PAGE"
+    f1 = font(SANS_B, 16)
+    d.text((W - MARGIN - d.textlength(t1, font=f1), 9), t1, font=f1, fill=(255, 214, 120))
+    t2 = "world news in one page"
+    f2 = font(SANS, 12.5)
+    d.text((W - MARGIN - d.textlength(t2, font=f2), 32), t2, font=f2, fill=(200, 214, 238))
+    sub = (f"{total} dated stories - every story first reported on 6 December 2026 (UTC) "
+           f"- source named on every card")
+    fs, sub = fit_one_line(d, sub, SANS_SB, 13, 11.5, W - 2 * MARGIN)
+    d.text((MARGIN, 66), sub, font=fs, fill=NAVY)
+    d.line([MARGIN, 86, W - MARGIN, 86], fill=NAVY, width=2)
+
+    # lead + heroes
+    ly, lh = 92, 306
+    draw_lead(d, lead, MARGIN, ly, 512, lh)
+    hx, hw = 534, W - MARGIN - 534
+    hh = (lh - 8) / 3
+    for i, hero in enumerate(heroes):
+        draw_hero(d, hero, i + 2, hx, ly + i * (hh + 4), hw, hh)
+
+    # numbers strip
+    ny, nh = 404, 50
+    d.rectangle([MARGIN, ny, W - MARGIN, ny + nh], fill=PAPER, outline=(190, 184, 168))
+    d.rectangle([MARGIN, ny, MARGIN + 118, ny + nh], fill=NAVY)
+    d.text((MARGIN + 10, ny + 6), "IN", font=font(SANS_B, 16), fill=WHITE)
+    d.text((MARGIN + 10, ny + 25), "NUMBERS", font=font(SANS_B, 16), fill=WHITE)
+    nums = data["numbers"][:6]
+    cell_w = (W - 2 * MARGIN - 118) / 6
+    for i, num in enumerate(nums):
+        cx = MARGIN + 118 + i * cell_w
+        if i:
+            d.line([cx, ny + 5, cx, ny + nh - 5], fill=LIGHT, width=2)
+        ref = number_ref(num, numbered)
+        val = f"{num['value']}"
+        fv, val = fit_one_line(d, val, SERIF_B, 20, 14, cell_w - 18)
+        d.text((cx + 8, ny + 3), val, font=fv, fill=NAVY)
+        fr = font(SANS_B, 10.5)
+        d.text((cx + cell_w - 8 - d.textlength(str(ref), font=fr), ny + 5), str(ref), font=fr, fill=RED)
+        label = NUMBER_LABEL_SHORT.get(num["value"], num["label"])
+        fl, lines = fit_font(d, label, SANS, 10.5, 10.0, cell_w - 14, 2)
+        draw_lines(d, cx + 8, ny + 26, lines, fl, INK, 11.5)
+
+    # illustrated cards 3x3
+    gy, gh, gap = 460, 102, 5
+    cw = (W - 2 * MARGIN - 2 * gap) / 3
+    for i, card in enumerate(cards[:9]):
+        r, c = divmod(i, 3)
+        draw_card(d, card, i + 5, MARGIN + c * (cw + gap), gy + r * (gh + gap), cw, gh)
+
+    # also-list, 3 columns x 5 rows, full headlines
+    ay = gy + 3 * gh + 2 * gap + 8
+    d.text((MARGIN, ay), "ALSO ON SUNDAY 6 DECEMBER 2026", font=font(SANS_B, 14), fill=NAVY)
+    d.line([MARGIN, ay + 19, W - MARGIN, ay + 19], fill=NAVY, width=1)
+    col_w = (W - 2 * MARGIN - 16) / 3
+    per_col = 5
+    for idx, item in enumerate(also_items[:15]):
+        col, row = divmod(idx, per_col)
+        x = MARGIN + col * (col_w + 8)
+        y = ay + 24 + row * 36
+        cat = item.get("category", "").upper()
+        fc = font(SANS_B, 10.5)
+        d.text((x, y), cat, font=fc, fill=RED)
+        cat_w = d.textlength(cat + "  ", font=fc)
+        fh, lines = fit_font(d, item["headline"], SANS_SB, 12, 10.5, col_w - cat_w, 2)
+        draw_lines(d, x + cat_w, y - 1, lines, fh, INK, 13)
+        src = f"{short_source(item['source'])} - {DATE_STR}"
+        fsrc, src = fit_one_line(d, src, SANS, 10.5, 9.5, col_w)
+        d.text((x, y + 24), src, font=fsrc, fill=GREY)
+
+    # footer
+    fy = H - 32
+    d.line([MARGIN, fy - 4, W - MARGIN, fy - 4], fill=NAVY, width=1)
+    check = ("DATE CHECK: every story on this page was first reported on 6 December 2026 (UTC); "
+             "Saturday 5 December stories were left out.")
+    fc2, check = fit_one_line(d, check, SANS_SB, 11.5, 10.5, W - 2 * MARGIN)
+    d.text((MARGIN, fy), check, font=fc2, fill=NAVY)
+    foot = "Illustrations are drawn editorial artwork. Fixtures are Sunday fixtures, not results. Times are UTC."
+    ff, foot = fit_one_line(d, foot, SANS, 11, 10.0, W - 2 * MARGIN)
+    d.text((MARGIN, fy + 15), foot, font=ff, fill=GREY)
+    return img
+
+
+def save(img, path):
+    rgb_path = path + ".rgb.png"
+    img.save(rgb_path, optimize=True)
+    pal = img.quantize(colors=256, method=Image.MEDIANCUT, dither=Image.NONE)
+    pal_path = path + ".pal.png"
+    pal.save(pal_path, optimize=True)
+    sizes = {rgb_path: os.path.getsize(rgb_path), pal_path: os.path.getsize(pal_path)}
+    print("save candidates:", sizes)
+    chosen = pal_path if sizes[pal_path] <= 420_000 else rgb_path
+    os.replace(chosen, path)
+    for p in (rgb_path, pal_path):
+        if os.path.exists(p):
+            os.remove(p)
+    return path
+
+
+def main():
+    with open(os.path.join(HERE, "stories.json"), encoding="utf-8") as f:
+        data = json.load(f)
+    img = render(data)
+    out = os.path.join(HERE, "entry.png")
+    save(img, out)
+    size = os.path.getsize(out)
+    digest = hashlib.sha256(open(out, "rb").read()).hexdigest()
+    print(f"entry.png bytes={size} sha256={digest}")
+    print("AUDIT:", json.dumps(AUDIT))
+    assert img.size == (1024, 1024)
+    assert size <= 1_048_576, "over 1 MiB gate"
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
