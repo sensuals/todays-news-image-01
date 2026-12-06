@@ -1,35 +1,35 @@
 {
  "lead": {
-  "headline": "Eisenkot to declare a government, reports say",
-  "text": "Israeli media report Gadi Eisenkot will tell President Isaac Herzog on Sunday he has formed a government, without asking for two more weeks. His bloc holds 48 seats against Netanyahu's 53, with 61 needed; UTJ (7) and Ra'am (8) hold the swing votes.",
-  "source": "Associated Press / Israeli media",
+  "headline": "Eisenkot to declare a government with or without UTJ",
+  "text": "Gadi Eisenkot is expected to tell President Isaac Herzog on Sunday he has formed a government, with or without UTJ, whose rabbis gave no ruling overnight. His bloc holds 48 seats to Netanyahu's 53; a confidence vote needs only more for than against. UTJ (7) and Ra'am (8) hold the swing votes.",
+  "source": "Reuters / Associated Press",
   "date": "6 December 2026",
   "category": "World",
   "scene": "Knesset building at dawn, two rivals facing a ticking clock, seat chart 48-53-61",
-  "url": "https://religionnews.com/2026/12/04/eisenkot-and-netanyahu-trade-accusations-as-clock-ticks-on-forming-a-new-government-in-israel/"
+  "url": "https://wtbx.com/2026/12/05/israels-eisenkot-faces-deadline-in-bid-to-end-netanyahu-era/"
  },
  "heroes": [
   {
-   "headline": "Bitcoin holds $43,576 after $3.7bn weekend wipeout",
-   "text": "Bitcoin traded at $43,576 at 01:31 UTC on Sunday (Finnhub), steadying after Friday's plunge below $42,000. Derivatives show $3.7bn liquidated in 24h to Saturday; support sits near $40,940.",
-   "source": "Finnhub / COINOTAG",
+   "headline": "Israel says it killed Hamas military chief in Gaza",
+   "text": "Israel said on Sunday it killed Hamas chief Nafez Sbeih in an overnight Gaza strike that left at least four dead. Fifth Hamas chief killed since 2023; Hamas has not confirmed.",
+   "source": "Reuters",
+   "date": "6 December 2026",
+   "category": "World",
+   "scene": "Gaza City skyline at night, strike flash over towers, fifth chief since 2023",
+   "url": "https://www.reuters.com/world/middle-east/israeli-military-says-chief-hamas-armed-wing-killed-gaza-strike-2026-12-06/"
+  },
+  {
+   "headline": "Bitcoin at $43,978 after weekend liquidation wave",
+   "text": "Bitcoin traded at $43,978 at 08:58 UTC on Sunday (Finnhub), bouncing from Saturday's $40,864 low, its lowest since January 2024. About $1.64bn was liquidated in the 24 hours to 07:00 UTC Sunday, after $1.92bn on Saturday and a record $3.76bn on Friday.",
+   "source": "Finnhub / BlockchainReporter",
    "date": "6 December 2026",
    "category": "Markets",
-   "scene": "Red bitcoin chart cliff, liquidation gauge, traders watching $40,940 support line",
-   "url": "https://en.coinotag.com/bitcoin-btc-record-4-billion-capitulation-day-25-weekly-slide"
+   "scene": "Red bitcoin chart cliff, fear gauge at 8, traders watching $40,864 support line",
+   "url": "https://blockchainreporter.net/bitcoin-news-today/"
   },
   {
-   "headline": "Bondi sings back: 'We Are One' concert lights the beach",
-   "text": "Thousands gather at Bondi Beach on Sunday evening for the free 'We Are One - from Darkness to Light' concert, with a tribute to victims and a public Chanukah candle lighting. More than 6,000 handmade clay bowls with solar lights glow at Archer Park as Sydney marks Chanukah under an 11-day police operation.",
-   "source": "NSW Government via Sydney Dispatch",
-   "date": "6 December 2026",
-   "category": "Australia",
-   "scene": "Bondi Beach at dusk, menorah candles, 6,000 glowing clay bowls, concert crowd",
-   "url": "https://www.sydneydispatch.com/news/nsw-police-11-day-operation-hanukkah-bondi-anniversary/"
-  },
-  {
-   "headline": "Five provinces on Siaga as Bertran spins off Bengkulu",
-   "text": "BMKG puts North Sumatra, Bali, West Sulawesi, Gorontalo and North Sulawesi on Siaga alert for heavy rain on Sunday. Cyclone Bertran spins west of Bengkulu; waves to 2.5 metres.",
+   "headline": "Five provinces on Siaga as Bertrand spins off Bengkulu",
+   "text": "BMKG forecaster Nur M Rizky puts North Sumatra, Bali, West Sulawesi, Gorontalo and North Sulawesi on Siaga alert Sunday. Cyclone Bertrand, Category 3, moves away west of Bengkulu.",
    "source": "BMKG via Arina.id",
    "date": "6 December 2026",
    "category": "Indonesia",
@@ -39,19 +39,19 @@
  ],
  "numbers": [
   {
-   "value": "$43,576",
-   "label": "Bitcoin at 01:31 UTC Sunday (Finnhub), after $3.7bn liquidations",
+   "value": "$43,978",
+   "label": "Bitcoin at 08:58 UTC Sunday (Finnhub)",
    "source": "Finnhub"
   },
   {
    "value": "48 vs 53",
-   "label": "Knesset seats: Eisenkot bloc vs Netanyahu bloc; 61 needed",
-   "source": "Associated Press"
+   "label": "Knesset seats: Eisenkot bloc vs Netanyahu bloc; 61 a majority",
+   "source": "Reuters"
   },
   {
-   "value": "43°C",
-   "label": "Birdsville high on Sunday, UV 11 extreme",
-   "source": "Weather.com"
+   "value": "54.41%",
+   "label": "Barrow share, Gambia count 49.06% reporting",
+   "source": "The Alkamba Times"
   },
   {
    "value": "456–456",
@@ -64,15 +64,15 @@
    "source": "FIDE / Chess.com"
   },
   {
-   "value": "38.15%",
-   "label": "Barrow share in Gambia early count, 7.54% reporting",
-   "source": "The Standard"
+   "value": "117 of 127",
+   "label": "Russian drones destroyed or suppressed over Ukraine on Sunday",
+   "source": "Ukraine Air Force"
   }
  ],
  "stories": [
   {
    "headline": "Hadjar on pole as F1 finale settles third place",
-   "text": "Isack Hadjar starts from his first F1 pole, 0.117s ahead of champion Kimi Antonelli; lights out 13:00 UTC, 58 laps. The titles are settled, so the fight is for third: Russell 282, Hamilton 275, Norris 274, while Red Bull and McLaren tie 456-456 for third in the constructors' table.",
+   "text": "Hadjar starts from his first F1 pole, 0.117s ahead of champion Antonelli; lights out 13:00 UTC, 58 laps. Titles are settled, so third place is the fight: Russell 282, Hamilton 275, Norris 274; Red Bull and McLaren tie 456-456, Red Bull ahead on countback.",
    "source": "Reuters / Formula 1",
    "date": "6 December 2026",
    "category": "Formula 1",
@@ -98,7 +98,7 @@
    "url": "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-10-1"
   },
   {
-   "headline": "SMAT final Sunday: Baroda meet first-time finalists Andhra",
+   "headline": "SMAT final Sunday: Baroda face Andhra",
    "text": "Baroda face Andhra in the SMAT final in Nagpur at 11:00 UTC on Sunday, both unbeaten in the Super League. Andhra reached their first domestic final by chasing 204/5 in 19.1 overs against Punjab, while Baroda beat Vidarbha by seven wickets behind Jitesh Sharma's 51 off 17 balls with 7 sixes.",
    "source": "BCCI",
    "date": "6 December 2026",
@@ -143,16 +143,16 @@
    "url": "https://weather.com/au/queensland/city/birdsville/hourbyhour"
   },
   {
-   "headline": "Florida's hot December: record heat, fog and a flooding river",
-   "text": "Florida faces near-record December heat on Sunday, with afternoon temperatures in the 80s Fahrenheit and heat index values in the 90s in the south. Five St. Johns River gauges remain at major flood stage as dense fog cuts visibility below a mile in places.",
-   "source": "National Weather Service via News-Journal",
+   "headline": "Bondi sings back: 'We Are One' concert",
+   "text": "Thousands gather at Bondi Beach on Sunday evening for the free 'We Are One - from Darkness to Light' concert, with a tribute to victims and a public Chanukah candle lighting. More than 6,000 handmade clay bowls with solar lights glow at Archer Park as Sydney marks Chanukah under an 11-day police operation.",
+   "source": "NSW Government via Sydney Dispatch",
    "date": "6 December 2026",
-   "category": "Weather",
-   "scene": "Palm trees in fog, flooded river gauge, thermometer in 80s",
-   "url": "https://www.news-journalonline.com/story/weather/2026/12/05/florida-weather-forecast-today-saturday-fog-storms/93101143007/"
+   "category": "Australia",
+   "scene": "Bondi Beach at dusk, menorah candles, 6,000 glowing clay bowls, concert crowd",
+   "url": "https://www.sydneydispatch.com/news/nsw-police-11-day-operation-hanukkah-bondi-anniversary/"
   },
   {
-   "headline": "US South on storm watch: tornadoes, 70 mph winds, floods",
+   "headline": "US South on storm watch: tornadoes and floods",
    "text": "13.5 million people face a Level 3 of 5 storm risk across the South on Sunday. Damaging gusts above 75 mph are possible with a few tornadoes, one or two potentially strong, plus a Level 2 flash-flood risk.",
    "source": "NOAA Storm Prediction Center",
    "date": "6 December 2026",
@@ -188,13 +188,13 @@
    "url": "https://www.skiarlberg.at/en/st-anton/winter/season-start"
   },
   {
-   "headline": "Gambia count opens: Barrow leads early tallies",
-   "text": "Barrow 38.15%, Darboe 26.56%, Bensouda 24.51% in the early count. The IEC declaration is expected Sunday night after Saturday's marble vote.",
-   "source": "The Standard / Reuters",
+   "headline": "Barrow stretches lead as Gambia count passes halfway",
+   "text": "Barrow holds 54.41% (128,899 votes) with 49.06% of constituencies reported. Darboe has 28.82%, Bensouda 10.10%. Partial count after Saturday's marble vote; the IEC declaration is expected Sunday night.",
+   "source": "The Alkamba Times",
    "date": "6 December 2026",
    "category": "World",
-   "scene": "Marble drums and counting trays, early results board 38.2-26.6-24.5",
-   "url": "https://www.reflector.com/news/national/polls-close-in-gambia-where-voters-use-marbles-not-ballots-and-president-barrow-seeks-a/article_23ea7423-debe-5af1-9f39-64e2e7ec8408.html"
+   "scene": "Marble drums and counting trays, results board 54.4-28.8-10.1",
+   "url": "https://thelonestarpost.com/posts/2026-12-06-gambia-count-barrow-stretches-lead.html"
   },
   {
    "headline": "Reko Diq silent Sunday after rescue ends with 8 dead",
@@ -269,13 +269,13 @@
    "url": "https://www.broadwayworld.com/bwwtv/article/Musica-Viva-NY-Will-Present-LUMINOSITY-Choral-Concert-With-World-Premiere-of-Richard-Einhorns-The-Radiant-Ground-20261201"
   },
   {
-   "headline": "Valencia's 1m-euro record chase",
-   "text": "Fotyen Tesfay, 55 seconds off the world record, faces debutant Agnes Ngetich and defending champion Joyciline Jepkosgei in Sunday's Valencia Marathon. The 1m-euro world-record bonus is offered for the last time, with rain forecast.",
-   "source": "LetsRun / RunningValencia",
+   "headline": "Ngetich wins her marathon debut as the world record survives Valencia",
+   "text": "Agnes Ngetich won Valencia on her marathon debut in 2:15:31. The world record 2:09:56 survives, so the 1m-euro bonus goes unpaid; Tesfay faded to fifth (2:18:07) and Deriba won the men's race in 2:03:11.",
+   "source": "Official timing / Maratón Radio",
    "date": "6 December 2026",
    "category": "Athletics",
-   "scene": "Marathon finish ramp in Valencia, world-record bonus board, rain clouds",
-   "url": "https://www.letsrun.com/news/2026/12/valencia-marathon-preview-fotyen-tesfay-agnes-ngetich-clash-with-e1-million-wr-bonus-on-the-line/"
+   "scene": "Marathon finish arch in Valencia rain, world-record clock 2:09:56 standing",
+   "url": "https://maratonradio.com/noticias/maraton-valencia-2026-cronica-resultados/"
   },
   {
    "headline": "Abu Dhabi Sunday: The Chainsmokers and The Script",
@@ -296,31 +296,31 @@
    "url": "https://www.axs.com/artists/108513/puscifer-tickets"
   },
   {
-   "headline": "Singapore Gold Label marathon at dawn",
-   "text": "The BYD Singapore Marathon starts at 04:30 SGT Sunday from the F1 Pit Building, Southeast Asia's only World Athletics Gold Label race. Amanal Petros faces defending champion Abel Sikowo, chasing a third straight title; national champions earn S$30,000.",
-   "source": "World-Track / Singapore Marathon",
+   "headline": "Alemu denies Sikowo a third Singapore title",
+   "text": "Dechasa Alemu won the Singapore Marathon men's race in 2:17:09 on Sunday, beating two-time defending champion Abel Sikowo (2:17:20) by 11 seconds. Volha Mazuronak won the women's race in 2:33:03, and Soh Rui Yong took his seventh straight national title.",
+   "source": "Official results / The Straits Times",
    "date": "6 December 2026",
    "category": "Athletics",
    "scene": "Marathon runners at dawn, finish arch at National Stadium, skyline",
-   "url": "https://world-track.org/2026/12/byd-singapore-marathon-2026-preview-live-tracking-results/"
+   "url": "https://fatmarathoner.com/singapore-marathon-2026-results/"
   },
   {
-   "headline": "Niemann four clear at Australian Open",
-   "text": "Joaquin Niemann starts Sunday's final round at Kingston Heath four shots clear at 13-under. Elvis Smylie, Marc Leishman and An Byeong-hun chase at 9-under; Rory McIlroy is nine back, and the winner earns a 2027 Masters invitation.",
-   "source": "Australian Golf Digest",
+   "headline": "Niemann survives playoff to win Australian Open",
+   "text": "Niemann beat Hisatsune in a playoff to win the Australian Open at 14-under (270). Hisatsune forced the playoff with a course-record 63; McIlroy tied for 34th.",
+   "source": "Reuters / AFP",
    "date": "6 December 2026",
    "category": "Golf",
-   "scene": "Golf fairway at Kingston Heath, leaderboard board -13 vs -9, flag on green",
-   "url": "https://www.australiangolfdigest.com.au/agd-live-feed-minute-by-minute-coverage-of-the-australian-open-3/"
+   "scene": "Golf fairway at Kingston Heath, playoff putt on the green, flag",
+   "url": "https://www.reuters.com/sports/golf/niemann-wins-second-australian-open-title-after-playoff-2026-12-06/"
   },
   {
-   "headline": "Ukraine faces Sunday of rolling blackouts after Kaniv hit",
-   "text": "Blackouts all Sunday after Saturday strikes killed 12; Kaniv dam road closed. Saturday toll: 25 cruise missiles downed, 123 drones launched.",
-   "source": "Ukrenergo via Ukrinform / Reuters",
+   "headline": "Ukraine downs 117 of 127 drones as blackouts roll on",
+   "text": "Ukraine downed 117 of 127 Russian drones overnight into Sunday. Rolling blackouts run all Sunday; Saturday's barrage killed at least 12 and injured 59, and Kaniv dam traffic was restored Saturday evening.",
+   "source": "Ukraine Air Force via h.ua / Ukrenergo",
    "date": "6 December 2026",
    "category": "World",
    "scene": "Dam and darkened city blocks, air-defence trails, power-cut map",
-   "url": "https://myukraineis.org/news/ukraine_says_air_defence_shot_down_or_suppressed_all_25_cruise_missiles_in_overnight_attack_but_strikes_hit_36_locations-1360.html"
+   "url": "https://en.h.ua/topic/energy"
   },
   {
    "headline": "Delhi's city-wide Biennale draws Sunday crowds",
@@ -339,6 +339,33 @@
    "category": "Cricket",
    "scene": "SCG pitch, red ball, white-clad fielders",
    "url": "https://www.cricket.com.au/matches"
+  },
+  {
+   "headline": "US condemns China water-cannon clash with Philippines",
+   "text": "The US ambassador on Sunday condemned as 'irresponsible and dangerous' China's use of water cannon against the Philippine vessel Teresa Magbanua on Saturday. Manila says the Chinese research ship Tan Suo Er Hao had operated illegally in its maritime zone for nine days; no crew were hurt.",
+   "source": "Reuters",
+   "date": "6 December 2026",
+   "category": "Asia",
+   "scene": "Coast guard vessels at sea, water cannon arc, Teresa Magbanua nameplate",
+   "url": "https://www.reuters.com/world/china/china-says-it-used-water-cannon-against-philippine-vessel-south-china-sea-2026-12-05/"
+  },
+  {
+   "headline": "Doha Forum adopts mediation declaration on final day",
+   "text": "The 24th Doha Forum closes on Sunday under the theme 'Redefining Global Trust', with about 6,750 participants from 126 countries expected. Sunday reports say the forum adopted the Doha Declaration on the Protection of Mediation in Armed Conflicts, and the Amir presented the 2026 Doha Forum Award to UN chief António Guterres.",
+   "source": "Qatar Standard / QNA",
+   "date": "6 December 2026",
+   "category": "World",
+   "scene": "Conference hall in Doha, flags wall, award ceremony",
+   "url": "https://qatar-standard.com/article/24th-doha-forum-2026-focuses-on-redefining-global-trust-in-d-o50a"
+  },
+  {
+   "headline": "Somalia bars 12 MPs after parliament tea-throwing chaos",
+   "text": "Somalia's parliament speaker barred 12 MPs from seven sittings from Sunday after Saturday's chaotic session, in which the interior minister was splashed with hot tea during a scuffle over election-law amendments. Three MPs must also pay compensation for damaged equipment.",
+   "source": "FTL Somalia",
+   "date": "6 December 2026",
+   "category": "World",
+   "scene": "Parliament chamber in Mogadishu, empty seats, spilled tea cup",
+   "url": "https://ftlsomalia.com/parliament-punishes-the-disrupters-12-lawmakers-barred-from-seven-sittings/"
   }
  ],
  "also": [
@@ -397,22 +424,22 @@
    "url": "https://southwestsportsnews.com/football/fixtures/southern-league-fixtures-december-5-and-6-2026/"
   },
   {
-   "headline": "Fukuoka: Japan's road to LA 2028",
-   "text": "The Fukuoka International Marathon starts at 03:10 UTC Sunday, an elite men's selection race for the 2027 Worlds and LA 2028 Olympics. Kyohei Hosoya (2:05:58) chases his first Fukuoka win.",
-   "source": "AthRecs / Watch Athletics",
+   "headline": "Fukuoka marathon cancelled as rain lashes Kyushu",
+   "text": "The Fukuoka International Marathon was cancelled on Sunday morning because of heavy rain, announced about 90 minutes before the 12:10 JST start. The race was a selection event for Japan's 2027 World Championships team and LA 2028 places, so leading Japanese runners lost their selection chance.",
+   "source": "Kyodo / Nikkan Sports",
    "date": "6 December 2026",
    "category": "Athletics",
-   "scene": "Marathon runners at Heiwadai track, selection race banner",
-   "url": "https://www.athrecs.com/news/japan-race-preview-5-6-december-2026"
+   "scene": "Empty marathon start line in heavy rain, cancelled banner",
+   "url": "https://www.nikkansports.com/sports/athletics/news/202612060000465.html"
   },
   {
-   "headline": "Shanghai Marathon chases Major status",
-   "text": "The 30th Shanghai Marathon starts at 07:00 Sunday from the Bund, in final assessment to become the ninth Abbott World Marathon Major. Brigid Kosgei defends against Megertu Alemu; Joshua Cheptegei leads the men's field.",
-   "source": "World Athletics",
+   "headline": "Cheptegei wins his first marathon in Shanghai",
+   "text": "Joshua Cheptegei won the 30th Shanghai Marathon on Sunday in 2:07:00, his first marathon victory at the fifth attempt. Joyce Chepkemoi Tele won the women's race in 2:22:09 after defending champion Brigid Kosgei dropped out around halfway.",
+   "source": "Athletics Weekly",
    "date": "6 December 2026",
    "category": "Athletics",
-   "scene": "Marathon start at the Bund at dawn, Pudong skyline, runners",
-   "url": "https://worldathletics.org/news/preview/kosgei-cheptegei-2026-shanghai-marathon"
+   "scene": "Marathon finish at the Bund, Pudong skyline, winner breaking the tape",
+   "url": "https://athleticsweekly.com/news/cheptegei-lands-first-marathon-win-in-shanghai-1040014317/"
   }
  ]
 }

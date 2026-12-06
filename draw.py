@@ -886,6 +886,33 @@ def sc_marathon(d, x, y, w, h, story):
         d.line([rx, ry - h * 0.17, rx + w * 0.045, ry - h * 0.11], fill=col, width=3)
 
 
+def sc_strike(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (26, 30, 58), (52, 52, 86))
+    # stars + moon
+    d.ellipse([x + w * 0.82, y + h * 0.06, x + w * 0.90, y + h * 0.06 + w * 0.08], fill=(240, 234, 205))
+    for sx, sy in [(0.08, 0.12), (0.22, 0.20), (0.38, 0.08), (0.55, 0.16)]:
+        d.ellipse([x + w * sx, y + h * sy, x + w * sx + 3, y + h * sy + 3], fill=WHITE)
+    # Gaza City skyline silhouettes
+    base = y + h * 0.86
+    for i, (fx, fh) in enumerate([(0.04, 0.42), (0.14, 0.58), (0.25, 0.36), (0.58, 0.50),
+                                  (0.69, 0.34), (0.79, 0.56), (0.90, 0.40)]):
+        bx, bw = x + w * fx, w * 0.075
+        d.rectangle([bx, base - h * fh, bx + bw, base], fill=(18, 20, 38))
+        for r in range(3):
+            if (i + r) % 2 == 0:
+                d.rectangle([bx + 3, base - h * fh + 5 + r * 9, bx + 8, base - h * fh + 10 + r * 9],
+                            fill=(255, 214, 120))
+    # strike flash + smoke over the centre tower
+    cx, cy = x + w * 0.46, y + h * 0.30
+    for ang in range(0, 360, 30):
+        rad = math.radians(ang)
+        d.line([cx, cy, cx + math.cos(rad) * w * 0.075, cy + math.sin(rad) * h * 0.11],
+               fill=(255, 190, 90), width=3)
+    d.ellipse([cx - w * 0.035, cy - h * 0.06, cx + w * 0.035, cy + h * 0.06], fill=(255, 226, 150))
+    d.ellipse([cx - w * 0.05, cy - h * 0.20, cx + w * 0.06, cy - h * 0.10], fill=(120, 122, 140))
+    d.rectangle([x, base, x + w, y + h], fill=(14, 16, 30))
+
+
 SCENES = {
     "seatchart": sc_seatchart, "chartdown": sc_chartdown, "chartup": sc_chartup,
     "concert": sc_concert, "rainmap": sc_rainmap, "rocket": sc_rocket,
@@ -896,10 +923,11 @@ SCENES = {
     "hospital": sc_hospital, "ship": sc_ship, "plane": sc_plane,
     "fire": sc_fire, "gavel": sc_gavel,
     "f1": sc_f1, "marbles": sc_marbles, "mine": sc_mine, "dam": sc_dam,
-    "golf": sc_golf, "marathon": sc_marathon,
+    "golf": sc_golf, "marathon": sc_marathon, "strike": sc_strike,
 }
 
 SCENE_RULES = [
+    (("gaza", "hamas", "strike flash"), "strike"),
     (("golf fairway", "niemann", "kingston heath", "leaderboard board"), "golf"),
     (("marathon", "finish arch", "runners at dawn", "selection race"), "marathon"),
     (("yas marina", "pole car", "hadjar", "f1 finale"), "f1"),
@@ -949,13 +977,13 @@ def scene_for(story):
 
 
 # ---- layout -------------------------------------------------------------
-CARD_PICK = [0, 13, 14, 27, 1, 2, 9, 3, 4]  # indexes into stories[]: verdicts first
+CARD_PICK = [0, 13, 14, 27, 22, 26, 1, 2, 4]  # F1, Gambia, Reko, Ukraine, Valencia, Golf, OneWeb, Chess, NLD
 
 # Honest timing badges for Saturday events carried into Sunday.
 BADGES = {
     "reko diq": "OVERNIGHT VERDICT",
-    "ukraine faces": "SAT STRIKES / SUN CUTS",
-    "gambia count": "EARLY COUNT 7.54%",
+    "ukraine downs": "SUN DRONES / SAT TOLL",
+    "gambia count": "PARTIAL COUNT 49.06%",
 }
 
 
@@ -1101,7 +1129,8 @@ def number_ref(num, numbered):
         score = 0
         for tok in ("bitcoin", "knesset", "birdsville", "oneweb", "chess",
                     "gukesh", "bowls", "bondi", "seats", "red bull", "mclaren",
-                    "gambia", "voters", "marble", "f1", "constructors"):
+                    "gambia", "voters", "marble", "f1", "constructors",
+                    "ukraine", "drones", "gaza", "hamas"):
             if tok in label and tok in hay:
                 score += 2
         if num["value"].replace(",", "").replace("$", "")[:4] in hay.replace(",", ""):
@@ -1111,18 +1140,18 @@ def number_ref(num, numbered):
     return best
 
 
-ALSO_PICK_KEYS = ["Niemann", "Bangkok", "Tyne-Wear", "Singapore Gold Label",
-                  "Manchester Airport", "Big Blue", "Valencia", "Euro 2028",
-                  "Birdsville", "Shanghai Marathon", "Shanghai Port",
-                  "Sheffield Shield", "Fukuoka", "Copa do Brasil", "F2 decider"]
+ALSO_PICK_KEYS = ["water-cannon", "Bondi", "Fukuoka", "Cheptegei",
+                  "Alemu", "Doha Forum", "Somalia bars", "SMAT",
+                  "storm watch", "Birdsville", "Bangkok", "Manchester Airport",
+                  "Big Blue", "Euro 2028", "Tyne-Wear"]
 
 NUMBER_LABEL_SHORT = {
-    "$43,576": "Bitcoin 01:31 UTC Sunday",
-    "48 vs 53": "Knesset seats; 61 needed",
-    "43\u00b0C": "Birdsville high, UV 11",
+    "$43,978": "Bitcoin 08:58 UTC Sunday",
+    "48 vs 53": "Knesset seats; 61 a majority",
+    "54.41%": "Barrow, Gambia 49% counted",
     "456\u2013456": "Red Bull = McLaren, P3 fight",
     "5.5\u20133.5": "Sindarov leads Gukesh",
-    "38.15%": "Barrow, Gambia early count",
+    "117 of 127": "drones downed over Ukraine",
 }
 
 
@@ -1204,11 +1233,13 @@ CONTINENTS = [
      (129, -13), (126, -14), (122, -17), (118, -20), (115, -21)],
 ]
 
-# story number -> (lon, lat)
+# story number -> (lon, lat): 1 lead Israel, 2 Gaza, 3 BTC, 4 Indonesia,
+# 5 Abu Dhabi, 6 Gambia, 7 Reko Diq, 8 Ukraine, 9 Valencia, 10 Melbourne,
+# 11 Vandenberg, 12 Geneva, 13 London
 PINS = {
-    1: (35, 32), 2: (114, 22), 3: (151, -34), 4: (107, -6), 5: (54, 24),
-    6: (-15, 13), 7: (62, 29), 8: (31, 50), 9: (-120, 35), 10: (6, 46),
-    11: (-87, 36), 12: (79, 21), 13: (0, 51),
+    1: (35, 32), 2: (34, 31), 3: (114, 22), 4: (107, -6), 5: (54, 24),
+    6: (-15, 13), 7: (62, 29), 8: (31, 50), 9: (0, 39), 10: (145, -38),
+    11: (-120, 35), 12: (6, 46), 13: (0, 51),
 }
 
 
@@ -1248,7 +1279,7 @@ def draw_map(d, x, y, w, h):
         pts = [proj(lon, lat) for lon, lat in poly]
         d.polygon(pts, fill=(199, 188, 158), outline=(140, 130, 105))
     # pixel nudges so dense Europe/Mideast pins stay separable
-    offsets = {13: (-7, -4), 10: (-3, 6), 8: (7, -5), 1: (6, 5), 5: (2, -7), 7: (7, 4), 12: (0, 6)}
+    offsets = {13: (-7, -4), 12: (6, 4), 9: (-6, 5), 8: (7, -5), 1: (6, -5), 2: (-6, 5), 5: (2, -7), 7: (7, 4)}
     fp = font(SANS_B, 8.5)
     for n, (lon, lat) in PINS.items():
         px, py = proj(lon, lat)
@@ -1284,8 +1315,8 @@ def render(data):
     t2 = "world news in one page"
     f2 = font(SANS, 12.5)
     d.text((W - MARGIN - d.textlength(t2, font=f2), 32), t2, font=f2, fill=(200, 214, 238))
-    sub = (f"{total} stories for Sunday 6 December 2026 (UTC) - source named on every card "
-           f"- Saturday events labelled as Saturday")
+    sub = (f"{total} stories for Sunday 6 December 2026 (UTC), as reported by 10:00 UTC "
+           f"- source named on every card - Saturday events labelled as Saturday")
     fs, sub = fit_one_line(d, sub, SANS_SB, 13, 11.5, W - 2 * MARGIN)
     d.text((MARGIN, 66), sub, font=fs, fill=NAVY)
     d.line([MARGIN, 86, W - MARGIN, 86], fill=NAVY, width=2)
