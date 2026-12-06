@@ -382,7 +382,7 @@ def sc_rocket(d, x, y, w, h, story):
     for sx, sy in [(0.08, 0.10), (0.20, 0.30), (0.85, 0.12), (0.92, 0.34), (0.70, 0.06)]:
         d.ellipse([x + w * sx, y + h * sy, x + w * sx + 3, y + h * sy + 3], fill=WHITE)
     # earth arc
-    d.pieslice([x - w * 0.3, y + h * 0.55, x + w * 1.3, y + h * 1.9], 180, 360, fill=(70, 130, 190))
+    d.pieslice([x + w * 0.02, y + h * 0.50, x + w * 0.98, y + h * 1.46], 180, 360, fill=(70, 130, 190))
     # rocket body diagonal
     cx, cy = x + w * 0.46, y + h * 0.42
     rw, rh = w * 0.13, h * 0.52
@@ -1111,17 +1111,16 @@ def number_ref(num, numbered):
     return best
 
 
-ALSO_PICK_KEYS = ["Niemann", "Singapore's Gold Label", "Valencia",
-                  "Shanghai Marathon", "Fukuoka", "Bangkok",
-                  "Manchester Airport", "Euro 2028", "China FA Cup",
-                  "Copa do Brasil", "Tyne-Wear", "Big Blue",
-                  "Birdsville", "Sheffield Shield", "F2 title"]
+ALSO_PICK_KEYS = ["Niemann", "Bangkok", "Tyne-Wear", "Singapore Gold Label",
+                  "Manchester Airport", "Big Blue", "Valencia", "Euro 2028",
+                  "Birdsville", "Shanghai Marathon", "Shanghai Port",
+                  "Sheffield Shield", "Fukuoka", "Copa do Brasil", "F2 decider"]
 
 NUMBER_LABEL_SHORT = {
     "$43,576": "Bitcoin 01:31 UTC Sunday",
     "48 vs 53": "Knesset seats; 61 needed",
     "43\u00b0C": "Birdsville high, UV 11",
-    "456\u2013456": "Red Bull = McLaren, F1 constructors P3",
+    "456\u2013456": "Red Bull = McLaren, P3 fight",
     "5.5\u20133.5": "Sindarov leads Gukesh",
     "38.15%": "Barrow, Gambia early count",
 }
@@ -1347,11 +1346,11 @@ def render(data):
         fc = font(SANS_B, 10)
         d.text((x, y), cat, font=fc, fill=RED)
         cat_w = d.textlength(cat + "  ", font=fc)
-        fh, lines = fit_font(d, item["headline"], SANS_SB, 11.5, 10.0, col_w - cat_w, 2)
+        fh, lines = fit_font(d, item["headline"], SANS_SB, 11.5, 10.0, col_w - cat_w, 1)
         draw_lines(d, x + cat_w, y - 1, lines, fh, INK, 10.5)
         src = f"{short_source(item['source'])} - {DATE_STR}"
         fsrc, src = fit_one_line(d, src, SANS, 9.5, 9.0, col_w)
-        d.text((x, y + 21), src, font=fsrc, fill=GREY)
+        d.text((x, y + 16), src, font=fsrc, fill=GREY)
 
     # named date-check strip + footer
     fy = H - 50
