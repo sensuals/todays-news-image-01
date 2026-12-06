@@ -1,8 +1,8 @@
 {
  "lead": {
-  "headline": "Eisenkot's deadline day: Israel waits for a government",
-  "text": "Gadi Eisenkot must tell President Isaac Herzog on Sunday whether he has formed a government, or ask for two more weeks. His bloc holds 48 of 120 Knesset seats against Benjamin Netanyahu's 53, with 61 needed for a majority, so Sunday decides whether Netanyahu's 19 years in power end or the deadlock drags on.",
-  "source": "Associated Press",
+  "headline": "Eisenkot to tell Herzog: a government is ready",
+  "text": "Israeli media report Gadi Eisenkot will tell President Isaac Herzog on Sunday he has formed a government, without asking for two more weeks. His bloc holds 48 seats against Netanyahu's 53, with 61 needed; UTJ (7) and Ra'am (8) hold the swing votes.",
+  "source": "Associated Press / Israeli media",
   "date": "6 December 2026",
   "category": "World",
   "scene": "Knesset building at dawn, two rivals facing a ticking clock, seat chart 48-53-61",
@@ -10,13 +10,13 @@
  },
  "heroes": [
   {
-   "headline": "Bitcoin steadies near $43,600 after the flash crash",
-   "text": "Bitcoin traded at $43,609 in early Sunday trading in Asia, down 11.2% in 24 hours after plunging below $42,000 on Friday. The Fear and Greed Index sat at 8, in extreme fear, as traders watched the $40,000 line.",
-   "source": "CoinDesk / Finnhub",
+   "headline": "Bitcoin holds $43,576 after $3.7bn weekend wipeout",
+   "text": "Bitcoin traded at $43,576 at 01:31 UTC on Sunday (Finnhub), steadying after Friday's plunge below $42,000. Derivatives show $3.7bn liquidated in 24h to Saturday; support sits near $40,940.",
+   "source": "Finnhub / COINOTAG",
    "date": "6 December 2026",
    "category": "Markets",
-   "scene": "Red bitcoin chart cliff, fear gauge at 8, traders watching $40,000 line",
-   "url": "https://www.coindesk.com/business/2026/12/04/bitcoin-falls-below-usd42-000-leaving-leveraged-traders-and-bitcoin-backed-borrowers-exposed"
+   "scene": "Red bitcoin chart cliff, liquidation gauge, traders watching $40,940 support line",
+   "url": "https://en.coinotag.com/bitcoin-btc-record-4-billion-capitulation-day-25-weekly-slide"
   },
   {
    "headline": "Bondi sings back: 'We Are One' concert lights the beach",
@@ -28,19 +28,19 @@
    "url": "https://www.sydneydispatch.com/news/nsw-police-11-day-operation-hanukkah-bondi-anniversary/"
   },
   {
-   "headline": "Indonesia on rain alert: four provinces at Siaga on Sunday",
-   "text": "Indonesia's BMKG puts Aceh, West Java, North Sulawesi and Central Papua on Siaga alert for heavy rain on Sunday, with 29 other provinces on Waspada watch. Officials warn of flooding, inundation and landslides in disaster-prone districts and urge monitoring down to sub-district level.",
-   "source": "BMKG via Swara Teritorial",
+   "headline": "Five provinces on Siaga as Bertran spins off Bengkulu",
+   "text": "BMKG puts North Sumatra, Bali, West Sulawesi, Gorontalo and North Sulawesi on Siaga alert for heavy rain on Sunday. Tropical Cyclone Bertran spins west of Bengkulu, with waves to 2.5 metres.",
+   "source": "BMKG via Arina.id",
    "date": "6 December 2026",
    "category": "Indonesia",
-   "scene": "Indonesia map with four red provinces, rain clouds, flood warning sign",
-   "url": "https://www.swara-teritori.id/berita/bmkg-keluarkan-peringatan-dini-5-6-desember-2026-enam-provinsi-berstatus-siaga-hujan-lebat"
+   "scene": "Indonesia map with five red provinces, cyclone swirl west of Bengkulu, rain clouds",
+   "url": "https://www.arina.id/berita/ar-5srqr/bmkg-peringatkan-potensi-hujan-lebat-di-20-wilayah-pada-minggu-6-desember-2026"
   }
  ],
  "numbers": [
   {
-   "value": "$43,609",
-   "label": "Bitcoin, early Sunday Asia trading, down 11.2% in 24h",
+   "value": "$43,576",
+   "label": "Bitcoin at 01:31 UTC Sunday (Finnhub), after $3.7bn liquidations",
    "source": "Finnhub"
   },
   {
@@ -49,9 +49,9 @@
    "source": "Associated Press"
   },
   {
-   "value": "46°C",
-   "label": "Birdsville forecast high for Sunday",
-   "source": "Bureau of Meteorology"
+   "value": "43°C",
+   "label": "Birdsville high on Sunday, UV 11 extreme",
+   "source": "Weather.com"
   },
   {
    "value": "456–456",
@@ -64,9 +64,9 @@
    "source": "FIDE / Chess.com"
   },
   {
-   "value": "1,146,474",
-   "label": "Registered voters in Gambia, counting marbles into Sunday",
-   "source": "Reuters"
+   "value": "38.15%",
+   "label": "Barrow share in Gambia early count, 7.54% reporting",
+   "source": "The Standard"
   }
  ],
  "stories": [
@@ -134,13 +134,13 @@
    "url": "https://www.thesun.co.uk/travel/41205407/major-uk-station-closes-for-upgrade/"
   },
   {
-   "headline": "Australia bakes: Birdsville heads for 46 degrees",
-   "text": "Birdsville in western Queensland is forecast to reach 46C on Sunday as Australia's early-summer heatwave grips inland regions. Parts of northern South Australia, inland Western Australia and the Northern Territory could hit 45C, while Sydney cools below 30C on the coast.",
-   "source": "Bureau of Meteorology via ABC",
+   "headline": "Birdsville hits 43C under severe heatwave watch",
+   "text": "Birdsville reaches 43C on Sunday under a severe heatwave watch, with UV 11 (extreme). The western Queensland town sits near 42C through the day as the early-summer heatwave grips inland Australia.",
+   "source": "Weather.com",
    "date": "6 December 2026",
    "category": "Climate",
-   "scene": "Thermometer at 46C, red outback map, sun over Birdsville",
-   "url": "https://ftnnews.com/travel-news/other-news/australia-heatwave-sydney-warned-to-limit-time-outdoors/"
+   "scene": "Thermometer at 43C, red outback map, sun over Birdsville",
+   "url": "https://weather.com/au/queensland/city/birdsville/hourbyhour"
   },
   {
    "headline": "Florida's hot December: record heat, fog and a flooding river",
@@ -188,12 +188,12 @@
    "url": "https://www.skiarlberg.at/en/st-anton/winter/season-start"
   },
   {
-   "headline": "Gambia counts marbles: Barrow awaits Sunday verdict",
-   "text": "Counting from Saturday's marble vote runs into Sunday, with the IEC expected to declare the result by Sunday night. President Adama Barrow seeks a third term against Ousainou Darboe after 1,146,474 registered voters cast marbles at 1,773 stations; a CepRass survey put Barrow on 37.9% and Darboe on 24.2%.",
-   "source": "Reuters / Associated Press",
+   "headline": "Gambia count opens: Barrow leads early tallies",
+   "text": "7.54% reporting at 00:37 GMT: Barrow 38.15%, Darboe 26.56%, Bensouda 24.51%. The IEC declaration is expected Sunday night after Saturday's marble vote.",
+   "source": "The Standard / Reuters",
    "date": "6 December 2026",
    "category": "World",
-   "scene": "Marble drums and counting trays, Gambian flag, results board",
+   "scene": "Marble drums and counting trays, early results board 38.2-26.6-24.5",
    "url": "https://www.reflector.com/news/national/polls-close-in-gambia-where-voters-use-marbles-not-ballots-and-president-barrow-seeks-a/article_23ea7423-debe-5af1-9f39-64e2e7ec8408.html"
   },
   {
@@ -252,7 +252,7 @@
   },
   {
    "headline": "Big Blue Sunday: Sydney FC host Melbourne Victory",
-   "text": "Sydney FC host Melbourne Victory in the season's first Big Blue at 06:00 UTC on Sunday at Allianz Stadium. Sydney are unbeaten at home, while Victory arrive on four straight league draws after beating the Sky Blues in the Australia Cup semi-final.",
+   "text": "Sydney FC host Melbourne Victory in the Big Blue at 06:00 UTC Sunday at Allianz Stadium, with a pre-match tribute to Australia's Jewish community. Victory are without Inserra, Lino, Shillington and Nduka (illness); Sydney are unbeaten at home.",
    "source": "Sydney FC / A-League",
    "date": "6 December 2026",
    "category": "Football",
@@ -269,13 +269,13 @@
    "url": "https://www.broadwayworld.com/bwwtv/article/Musica-Viva-NY-Will-Present-LUMINOSITY-Choral-Concert-With-World-Premiere-of-Richard-Einhorns-The-Radiant-Ground-20261201"
   },
   {
-   "headline": "Chanukah lights Frisco: Yoni Z headlines at The Star",
-   "text": "Chabad of Frisco holds its 13th annual Chanukah at The Star celebration on Sunday evening, headlined by singer Yoni Z. The public menorah lighting draws more than a thousand people to the Texas plaza.",
-   "source": "Chabad of Frisco",
+   "headline": "Valencia's 1m-euro world-record chase",
+   "text": "Fotyen Tesfay, 55 seconds off the world record, faces debutant Agnes Ngetich and defending champion Joyciline Jepkosgei in Sunday's Valencia Marathon. The 1m-euro world-record bonus is offered for the last time, with rain forecast.",
+   "source": "LetsRun / RunningValencia",
    "date": "6 December 2026",
-   "category": "Culture",
-   "scene": "Giant menorah lighting, concert crowd in Texas plaza",
-   "url": "https://chanukahinfrisco.com/"
+   "category": "Athletics",
+   "scene": "Marathon finish ramp in Valencia, world-record bonus board, rain clouds",
+   "url": "https://www.letsrun.com/news/2026/12/valencia-marathon-preview-fotyen-tesfay-agnes-ngetich-clash-with-e1-million-wr-bonus-on-the-line/"
   },
   {
    "headline": "Abu Dhabi Sunday: The Chainsmokers and The Script",
@@ -296,31 +296,31 @@
    "url": "https://www.axs.com/artists/108513/puscifer-tickets"
   },
   {
-   "headline": "Christmas with Delta premieres Sunday on Stan",
-   "text": "Delta Goodrem's annual Christmas with Delta premieres on Stan on Sunday, recorded in London this year. The special leads Australia's Sunday streaming calendar in the first weekend of summer.",
-   "source": "Australian Entertainment News",
+   "headline": "Singapore's Gold Label marathon runs at dawn",
+   "text": "The BYD Singapore Marathon starts at 04:30 SGT Sunday from the F1 Pit Building, Southeast Asia's only World Athletics Gold Label race. Amanal Petros faces defending champion Abel Sikowo, chasing a third straight title; national champions earn S$30,000.",
+   "source": "World-Track / Singapore Marathon",
    "date": "6 December 2026",
-   "category": "Culture",
-   "scene": "Christmas stage, singer with orchestra, London backdrop",
-   "url": "https://www.australianentertainmentnews.com/articles/weekend-highlights-4-6-december-2026.html"
+   "category": "Athletics",
+   "scene": "Marathon runners at dawn, finish arch at National Stadium, skyline",
+   "url": "https://world-track.org/2026/12/byd-singapore-marathon-2026-preview-live-tracking-results/"
   },
   {
-   "headline": "Ovarian cancer drug in focus on Sunday TV",
-   "text": "Allarity Therapeutics' biomarker-guided stenoparib trial for advanced ovarian cancer features on Fox Business Network's Health Uncensored on Sunday evening. Executives explain how its Drug Response Predictor aims to identify patients most likely to benefit before enrolment.",
-   "source": "GlobeNewswire",
+   "headline": "Niemann four clear as Australian Open reaches Sunday",
+   "text": "Joaquin Niemann starts Sunday's final round at Kingston Heath four shots clear at 13-under. Elvis Smylie, Marc Leishman and An Byeong-hun chase at 9-under; Rory McIlroy is nine back, and the winner earns a 2027 Masters invitation.",
+   "source": "Australian Golf Digest",
    "date": "6 December 2026",
-   "category": "Health",
-   "scene": "Laboratory scientist, DNA helix, TV studio lights",
-   "url": "https://www.globenewswire.com/news-release/2026/12/03/3415284/0/en/allarity-therapeutics-to-be-featured-on-fox-business-network-s-health-uncensored-with-dr-drew.html"
+   "category": "Golf",
+   "scene": "Golf fairway at Kingston Heath, leaderboard board -13 vs -9, flag on green",
+   "url": "https://www.australiangolfdigest.com.au/agd-live-feed-minute-by-minute-coverage-of-the-australian-open-3/"
   },
   {
-   "headline": "Ukraine counts Saturday's toll as power cuts bite Sunday",
-   "text": "At least 12 killed Saturday; Kaniv dam hit, 25 missiles downed, 123 drones launched. Nationwide electricity restrictions stay in force on Sunday as the EU's Kaja Kallas warns the attacks could amount to war crimes.",
-   "source": "Reuters",
+   "headline": "Ukraine faces Sunday of rolling blackouts after Kaniv hit",
+   "text": "Rolling blackouts (queues 1-3) all Sunday; the Kaniv dam road is closed. Saturday toll: at least 12 killed, 25 cruise missiles downed, 123 drones launched.",
+   "source": "Ukrenergo via Ukrinform / Reuters",
    "date": "6 December 2026",
    "category": "World",
    "scene": "Dam and darkened city blocks, air-defence trails, power-cut map",
-   "url": "https://ktwb.com/2026/12/05/four-killed-by-russian-attacks-on-ukraine-zelenskiy-says/"
+   "url": "https://myukraineis.org/news/ukraine_says_air_defence_shot_down_or_suppressed_all_25_cruise_missiles_in_overnight_attack_but_strikes_hit_36_locations-1360.html"
   },
   {
    "headline": "Delhi's city-wide Biennale draws Sunday crowds",
@@ -333,7 +333,7 @@
   },
   {
    "headline": "Sheffield Shield Sunday: NSW and WA close at the SCG",
-   "text": "Day four of the Sheffield Shield on Sunday closes the last round before the Big Bash break, with one Test squad spot still open. New South Wales (405 and 4-64) lead Western Australia (451) by 18 runs with six wickets left at the SCG, Tasmania need 313 with nine wickets in hand in Adelaide, and Victoria meet Queensland at the MCG.",
+   "text": "Day four at the SCG: NSW (405 and 4-64) lead WA (451) by 18 runs with six wickets left. Nathan Lyon took 5-153, his first five-for in over two years, and Kieran Elliott has eight wickets in the match.",
    "source": "Cricket Australia",
    "date": "6 December 2026",
    "category": "Cricket",
@@ -397,22 +397,22 @@
    "url": "https://southwestsportsnews.com/football/fixtures/southern-league-fixtures-december-5-and-6-2026/"
   },
   {
-   "headline": "Uma Musume meets the Broncos in Denver on Sunday",
-   "text": "Uma Musume Pretty Derby runs a special gameday booth at Empower Field at Mile High on Sunday, with Gold Ship and Mejiro McQueen standees in Broncos uniforms.",
-   "source": "Yomimono",
+   "headline": "Fukuoka hosts Japan's road to Beijing and Los Angeles",
+   "text": "The Fukuoka International Marathon starts at 03:10 UTC Sunday, an elite men's selection race for the 2027 Worlds and LA 2028 Olympics. Kyohei Hosoya (2:05:58) chases his first Fukuoka win.",
+   "source": "AthRecs / Watch Athletics",
    "date": "6 December 2026",
-   "category": "Culture",
-   "scene": "Anime standees in football stadium, rally flags",
-   "url": "https://yomimono.id/tag/uma-musume-pretty-derby"
+   "category": "Athletics",
+   "scene": "Marathon runners at Heiwadai track, selection race banner",
+   "url": "https://www.athrecs.com/news/japan-race-preview-5-6-december-2026"
   },
   {
-   "headline": "Warning open UK tour in Birmingham on Sunday",
-   "text": "Essex doom band Warning open their UK tour in Birmingham on Sunday, airing songs from Rituals of Shame, their first album in 20 years.",
-   "source": "Rockflesh",
+   "headline": "Shanghai Marathon: 30th edition chases Major status",
+   "text": "The 30th Shanghai Marathon starts at 07:00 Sunday from the Bund, in final assessment to become the ninth Abbott World Marathon Major. Brigid Kosgei defends against Megertu Alemu; Joshua Cheptegei leads the men's field.",
+   "source": "World Athletics",
    "date": "6 December 2026",
-   "category": "Culture",
-   "scene": "Doom metal stage, Birmingham venue lights",
-   "url": "https://www.rockflesh.com/rock-metal-gigs-calendar-north-west?tag=Rebellion"
+   "category": "Athletics",
+   "scene": "Marathon start at the Bund at dawn, Pudong skyline, runners",
+   "url": "https://worldathletics.org/news/preview/kosgei-cheptegei-2026-shanghai-marathon"
   }
  ]
 }

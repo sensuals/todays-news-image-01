@@ -824,6 +824,68 @@ def sc_dam(d, x, y, w, h, story):
                             fill=(255, 214, 120))
 
 
+def sc_golf(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (150, 200, 235), (190, 225, 245))
+    _sun(d, x + w * 0.14, y + h * 0.16, min(w, h) * 0.09, (250, 220, 120))
+    # fairway sweeping to the green
+    d.polygon([(x, y + h * 0.55), (x + w * 0.45, y + h * 0.42), (x + w, y + h * 0.50),
+               (x + w, y + h), (x, y + h)], fill=(86, 160, 80))
+    d.polygon([(x + w * 0.30, y + h), (x + w * 0.55, y + h * 0.52), (x + w * 0.72, y + h * 0.52),
+               (x + w * 0.62, y + h)], fill=(120, 190, 100))
+    # green + flag
+    gx, gy = x + w * 0.72, y + h * 0.66
+    d.ellipse([gx - w * 0.16, gy - h * 0.07, gx + w * 0.16, gy + h * 0.07], fill=(140, 205, 110))
+    d.line([gx, gy, gx, gy - h * 0.30], fill=WHITE, width=3)
+    d.polygon([(gx, gy - h * 0.30), (gx + w * 0.11, gy - h * 0.255), (gx, gy - h * 0.21)],
+              fill=(200, 40, 44))
+    d.ellipse([gx - 4, gy - 3, gx + 4, gy + 3], fill=INK)
+    # golfer mid-swing, left
+    px, py = x + w * 0.30, y + h * 0.86
+    d.ellipse([px - 5, py - h * 0.34, px + 5, py - h * 0.34 + 10], fill=(240, 205, 170))
+    d.line([px, py - h * 0.28, px + w * 0.03, py - h * 0.12], fill=(30, 60, 140), width=5)
+    d.line([px + w * 0.03, py - h * 0.12, px - w * 0.04, py], fill=(30, 60, 140), width=4)
+    d.line([px + w * 0.03, py - h * 0.12, px + w * 0.09, py], fill=(30, 60, 140), width=4)
+    d.line([px, py - h * 0.24, px + w * 0.12, py - h * 0.38], fill=(30, 60, 140), width=4)
+    d.line([px + w * 0.12, py - h * 0.38, px + w * 0.20, py - h * 0.46], fill=GREY, width=3)
+    # leaderboard board top-right
+    bx, by = x + w * 0.60, y + h * 0.08
+    d.rounded_rectangle([bx, by, bx + w * 0.34, by + h * 0.24], radius=4, fill=(24, 34, 54))
+    for i, frac in enumerate((0.80, 0.45)):
+        d.rectangle([bx + w * 0.04, by + h * (0.05 + i * 0.10),
+                     bx + w * 0.04 + w * 0.26 * frac, by + h * (0.09 + i * 0.10)],
+                    fill=(120, 220, 140) if i == 0 else (200, 205, 215))
+
+
+def sc_marathon(d, x, y, w, h, story):
+    _bg(d, x, y, w, h, (250, 214, 160), (240, 190, 140))
+    _sun(d, x + w * 0.84, y + h * 0.18, min(w, h) * 0.10, (250, 190, 90))
+    # skyline behind
+    for i, (fx, fh) in enumerate([(0.04, 0.34), (0.13, 0.48), (0.23, 0.28), (0.68, 0.40), (0.78, 0.30), (0.88, 0.44)]):
+        d.rectangle([x + w * fx, y + h * (0.60 - fh), x + w * fx + w * 0.06, y + h * 0.60],
+                    fill=(120, 110, 140))
+    # road
+    d.rectangle([x, y + h * 0.60, x + w, y + h], fill=(70, 72, 82))
+    for i in range(6):
+        d.rectangle([x + w * (0.04 + i * 0.16), y + h * 0.80, x + w * (0.04 + i * 0.16) + w * 0.08, y + h * 0.84],
+                    fill=WHITE)
+    # finish arch centre
+    ax = x + w * 0.50
+    d.rectangle([ax - w * 0.20, y + h * 0.30, ax - w * 0.16, y + h * 0.80], fill=(30, 90, 170))
+    d.rectangle([ax + w * 0.16, y + h * 0.30, ax + w * 0.20, y + h * 0.80], fill=(30, 90, 170))
+    d.rounded_rectangle([ax - w * 0.23, y + h * 0.22, ax + w * 0.23, y + h * 0.33], radius=5,
+                        fill=(200, 40, 44))
+    d.rectangle([ax - w * 0.16, y + h * 0.255, ax + w * 0.16, y + h * 0.295], fill=WHITE)
+    # runners under the arch
+    for i, col in enumerate([(220, 170, 40), (40, 140, 70), (200, 40, 44)]):
+        rx = ax - w * 0.10 + i * w * 0.10
+        ry = y + h * 0.80
+        d.ellipse([rx - 4, ry - h * 0.26, rx + 4, ry - h * 0.26 + 8], fill=(240, 205, 170))
+        d.line([rx, ry - h * 0.20, rx, ry - h * 0.08], fill=col, width=5)
+        d.line([rx, ry - h * 0.08, rx - w * 0.035, ry], fill=col, width=4)
+        d.line([rx, ry - h * 0.08, rx + w * 0.035, ry - h * 0.03], fill=col, width=4)
+        d.line([rx, ry - h * 0.17, rx + w * 0.045, ry - h * 0.11], fill=col, width=3)
+
+
 SCENES = {
     "seatchart": sc_seatchart, "chartdown": sc_chartdown, "chartup": sc_chartup,
     "concert": sc_concert, "rainmap": sc_rainmap, "rocket": sc_rocket,
@@ -834,9 +896,12 @@ SCENES = {
     "hospital": sc_hospital, "ship": sc_ship, "plane": sc_plane,
     "fire": sc_fire, "gavel": sc_gavel,
     "f1": sc_f1, "marbles": sc_marbles, "mine": sc_mine, "dam": sc_dam,
+    "golf": sc_golf, "marathon": sc_marathon,
 }
 
 SCENE_RULES = [
+    (("golf fairway", "niemann", "kingston heath", "leaderboard board"), "golf"),
+    (("marathon", "finish arch", "runners at dawn", "selection race"), "marathon"),
     (("yas marina", "pole car", "hadjar", "f1 finale"), "f1"),
     (("marble", "gambia", "counting trays"), "marbles"),
     (("reko diq", "desert mine", "empty camp"), "mine"),
@@ -848,7 +913,7 @@ SCENE_RULES = [
     (("rain", "flood warning", "siaga", "provinces"), "rainmap"),
     (("falcon", "satellite", "launch", "orbit", "rocket"), "rocket"),
     (("chess",), "chess"),
-    (("thermometer", "46c", "degrees", "heat", "bakes"), "thermometer"),
+    (("thermometer", "46c", "43c", "degrees", "heat", "bakes", "heatwave"), "thermometer"),
     (("tornado", "storm", "winds"), "storm"),
     (("temple", "gopuram", "palace", "spires", "minar"), "temple"),
     (("ballot", "voters", "election", "draw bowls", "votes"), "ballot"),
@@ -889,7 +954,8 @@ CARD_PICK = [0, 13, 14, 27, 1, 2, 9, 3, 4]  # indexes into stories[]: verdicts f
 # Honest timing badges for Saturday events carried into Sunday.
 BADGES = {
     "reko diq": "OVERNIGHT VERDICT",
-    "ukraine counts": "SAT STRIKES / SUN CUTS",
+    "ukraine faces": "SAT STRIKES / SUN CUTS",
+    "gambia count": "EARLY COUNT 7.54%",
 }
 
 
@@ -1045,18 +1111,19 @@ def number_ref(num, numbered):
     return best
 
 
-ALSO_PICK_KEYS = ["Bangkok", "Manchester Airport", "Euro 2028", "Lyon",
-                  "China FA Cup", "Copa do Brasil", "Tyne-Wear", "Nobel Week",
-                  "Real Madrid", "Revierderby", "Everton host", "F2 title",
-                  "Beach Soccer", "Australia bakes", "Florida"]
+ALSO_PICK_KEYS = ["Niemann", "Singapore's Gold Label", "Valencia",
+                  "Shanghai Marathon", "Fukuoka", "Bangkok",
+                  "Manchester Airport", "Euro 2028", "China FA Cup",
+                  "Copa do Brasil", "Tyne-Wear", "Big Blue",
+                  "Birdsville", "Sheffield Shield", "F2 title"]
 
 NUMBER_LABEL_SHORT = {
-    "$43,609": "Bitcoin, Sunday Asia, -11.2% in 24h",
+    "$43,576": "Bitcoin 01:31 UTC Sunday",
     "48 vs 53": "Knesset seats; 61 needed",
-    "46\u00b0C": "Birdsville forecast high, Sunday",
+    "43\u00b0C": "Birdsville high, UV 11",
     "456\u2013456": "Red Bull = McLaren, F1 constructors P3",
-    "5.5\u20133.5": "Sindarov leads Gukesh, Game 10",
-    "1,146,474": "Gambia voters, marbles counting",
+    "5.5\u20133.5": "Sindarov leads Gukesh",
+    "38.15%": "Barrow, Gambia early count",
 }
 
 
